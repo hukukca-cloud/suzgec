@@ -118,10 +118,6 @@ Bu bölüm genel bilgilendirme amacı taşımakta olup somut olaylara ilişkin h
 - Excel'de grafik önbellekleri, yorumlar ve makro (.xlsm) içerikleri kapsam dışıdır; çıktıda paylaşılan dizgede seçilmeyen metinler korunur, temizlenen hücreler satır içi metne alınır.
 - Kişi adı tespiti sözlük ve bağlam kalıplarına dayanır; yanlış pozitif ve yanlış negatif sonuçlar oluşabilir.
 
-## İmza
-
-Sayfadaki IsThisLegal imzası derleme sırasında `assets/imza.json` dosyasından üretilir ve [@isthis_legal](https://x.com/isthis_legal) hesabına bağlantı verir. Bağlantı yalnızca kullanıcı tıkladığında yeni sekmede açılır; araç kendiliğinden herhangi bir ağ isteğinde bulunmaz. `assets/logo.png` (veya `.jpg`, `.webp`) dosyası eklenirse hesap logosu olarak sayfaya gömülür; aksi hâlde yerleşik terazi simgesi kullanılır.
-
 ## Geliştirme
 
 ```bash
