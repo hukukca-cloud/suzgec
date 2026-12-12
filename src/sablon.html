@@ -137,7 +137,7 @@ label.dosya-dugme input:focus-visible + span { outline: 2px solid var(--kirmizi)
 .kart-ad strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kart-ad span { font-size: 12.5px; color: var(--gri); }
 .rozet { font: 700 10.5px/1 var(--sans); letter-spacing: .06em; padding: 6px 7px; border-radius: 4px; color: var(--beyaz); flex: none; background: var(--siyah); }
-.rozet-pdf { background: var(--kirmizi); } .rozet-docx { background: var(--siyah); } .rozet-udf { background: var(--beyaz); color: var(--siyah); box-shadow: inset 0 0 0 1.5px var(--siyah); } .rozet-hata { background: var(--gri); } .rozet-txt { background: var(--koyu-gri); }
+.rozet-pdf { background: var(--kirmizi); } .rozet-docx { background: var(--siyah); } .rozet-udf { background: var(--beyaz); color: var(--siyah); box-shadow: inset 0 0 0 1.5px var(--siyah); } .rozet-hata { background: var(--gri); } .rozet-txt, .rozet-md { background: var(--koyu-gri); } .rozet-csv { background: #2f5d50; } .rozet-xlsx { background: #1f6b3a; }
 .birak-dugmeler { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
 .birak-dugmeler .veya { color: var(--gri); font-size: 13px; }
 .yapistir { background: var(--beyaz); border: 1px solid var(--acik-gri); border-radius: 12px; padding: 14px; margin-top: 12px; }
@@ -297,10 +297,10 @@ footer strong { color: var(--beyaz); }
       <section aria-label="Belgeler">
         <div class="birak" id="birak">
           <strong>Belgeleri buraya bırakınız</strong>
-          <div class="tur-rozetleri"><span class="rozet rozet-pdf">PDF</span><span class="rozet rozet-docx">DOCX</span><span class="rozet rozet-udf">UDF</span><span class="rozet rozet-txt">METİN</span></div>
+          <div class="tur-rozetleri"><span class="rozet rozet-pdf">PDF</span><span class="rozet rozet-docx">DOCX</span><span class="rozet rozet-udf">UDF</span><span class="rozet rozet-txt">METİN</span><span class="rozet rozet-md">MD</span><span class="rozet rozet-csv">CSV</span><span class="rozet rozet-xlsx">XLSX</span></div>
           <p>Birden çok dosya seçilebilir · Belgeler bu bilgisayardan dışarı çıkmaz</p>
           <div class="birak-dugmeler">
-            <label class="dosya-dugme"><input type="file" id="dosya-sec" multiple accept=".pdf,.docx,.udf,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"><span class="dugme-koyu">Dosya seç</span></label>
+            <label class="dosya-dugme"><input type="file" id="dosya-sec" multiple accept=".pdf,.docx,.udf,.txt,.md,.csv,.xlsx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/plain,text/markdown,text/csv"><span class="dugme-koyu">Dosya seç</span></label>
             <span class="veya">ya da</span>
             <button class="dugme-ikincil" id="yapistir-ac" type="button" aria-expanded="false" aria-controls="yapistir">Metni yapıştır</button>
           </div>
@@ -341,8 +341,8 @@ footer strong { color: var(--beyaz); }
         </fieldset>
         <fieldset>
           <legend>İndirme biçimi</legend>
-          <label class="secim"><input type="radio" name="bicim" value="ozgun" checked><span>Özgün biçimde<small>PDF → PDF, Word → Word, UDF → UDF, metin → .txt</small></span></label>
-          <label class="secim"><input type="radio" name="bicim" value="docx"><span>Tümünü Word (.docx) olarak<small>PDF ve UDF belgeleri de düzenlenebilir Word dosyasına dönüştürülür</small></span></label>
+          <label class="secim"><input type="radio" name="bicim" value="ozgun" checked><span>Özgün biçimde<small>PDF → PDF, Word → Word, UDF → UDF, MD/CSV/Excel/metin → aynı uzantı</small></span></label>
+          <label class="secim"><input type="radio" name="bicim" value="docx"><span>Tümünü Word (.docx) olarak<small>PDF, UDF, MD, CSV ve Excel de düzenlenebilir Word dosyasına dönüştürülür</small></span></label>
         </fieldset>
         <fieldset>
           <legend><label for="ozel-liste">Özel liste</label></legend>

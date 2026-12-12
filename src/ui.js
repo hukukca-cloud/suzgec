@@ -4,7 +4,14 @@
 (function () {
   'use strict';
   var S = window.Suzgec, C = S.core;
-  var MODULLER = { pdf: S.pdf, docx: S.docx, udf: S.udf, txt: S.metin };
+  var MODULLER = {
+    pdf: S.pdf, docx: S.docx, udf: S.udf,
+    txt: S.metin,
+    md: { oku: S.metin.oku, yaz: S.metin.yaz, temizMetinUret: S.metin.temizMetinUret, uzanti: 'md', mime: 'text/markdown;charset=utf-8' },
+    csv: S.csv,
+    xlsx: S.xlsx
+  };
+  var METIN_KOPYA = { txt: 1, md: 1, csv: 1 };
 
   var durum = {
     dosyalar: [], sayac: 0, tarandi: false, indirildi: false,
@@ -80,9 +87,18 @@
   function turBul(ad) {
     var m = /\.([a-z0-9]+)$/i.exec(ad);
     var u = m ? m[1].toLowerCase() : '';
-    if (u === 'pdf' || u === 'docx' || u === 'udf' || u === 'txt') return u;
+    if (u === 'pdf' || u === 'docx' || u === 'udf' || u === 'txt' || u === 'md' || u === 'csv' || u === 'xlsx') return u;
     if (u === 'doc') throw new Error('Eski Word (.doc) biçimi desteklenmemektedir; lütfen belgeyi .docx olarak kaydediniz.');
-    throw new Error('Desteklenmeyen dosya türü. PDF, Word (.docx), UDF ve düz metin (.txt) dosyaları kabul edilmektedir; metni doğrudan yapıştırabilirsiniz de.');
+    if (u === 'xls') throw new Error('Eski Excel (.xls) biçimi desteklenmemektedir; lütfen belgeyi .xlsx olarak kaydediniz.');
+    throw new Error('Desteklenmeyen dosya türü. PDF, Word (.docx), UDF, Markdown (.md), Excel (.xlsx), CSV ve düz metin (.txt) dosyaları kabul edilmektedir; metni doğrudan yapıştırabilirsiniz de.');
+  }
+
+  function rozetYazi(tur) {
+    if (tur === 'txt') return 'METİN';
+    if (tur === 'md') return 'MD';
+    if (tur === 'csv') return 'CSV';
+    if (tur === 'xlsx') return 'XLSX';
+    return (tur || '?').toUpperCase();
   }
 
   async function dosyalariEkle(liste) {
@@ -225,16 +241,17 @@
 
   function kartIcerigi(kart, d) {
     var ust = el('div', { class: 'kart-ust' });
-    ust.appendChild(el('span', { class: 'rozet rozet-' + (d.tur || 'hata') }, esc(d.tur === 'txt' ? 'METİN' : (d.tur || '?').toUpperCase())));
+    ust.appendChild(el('span', { class: 'rozet rozet-' + (d.tur || 'hata') }, esc(rozetYazi(d.tur))));
     ust.appendChild(el('div', { class: 'kart-ad' }, '<strong>' + esc(d.ad) + '</strong><span>' + boyutYaz(d.boyut) +
       (d.belge && d.tur === 'pdf' ? ' · ' + d.belge.sayfalar.length + ' sayfa' : '') +
+      (d.belge && d.tur === 'xlsx' ? ' · ' + d.belge.sayfalar.length + ' sayfa' : '') +
       (durum.tarandi && !d.hata ? ' · ' + seciliSay(d.bulgular) + '/' + d.bulgular.length + ' ifade temizlenecek' : '') + '</span>'));
     if (durum.tarandi && !d.hata && d.tur === 'pdf') {
       var onz = el('button', { class: 'dugme-ikincil', type: 'button' }, 'Sayfa önizlemesi ve elle karartma');
       onz.onclick = function () { pdfOnizleme(d); };
       ust.appendChild(onz);
     }
-    if (durum.tarandi && !d.hata && d.belge && d.tur === 'txt') {
+    if (durum.tarandi && !d.hata && d.belge && METIN_KOPYA[d.tur]) {
       var kop = el('button', { class: 'dugme-ikincil', type: 'button' }, 'Temiz metni kopyala');
       kop.onclick = function () {
         var t = S.metin.temizMetinUret(d.belge.metin, d.bulgular, mod());

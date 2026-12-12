@@ -137,7 +137,7 @@ label.dosya-dugme input:focus-visible + span { outline: 2px solid var(--kirmizi)
 .kart-ad strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kart-ad span { font-size: 12.5px; color: var(--gri); }
 .rozet { font: 700 10.5px/1 var(--sans); letter-spacing: .06em; padding: 6px 7px; border-radius: 4px; color: var(--beyaz); flex: none; background: var(--siyah); }
-.rozet-pdf { background: var(--kirmizi); } .rozet-docx { background: var(--siyah); } .rozet-udf { background: var(--beyaz); color: var(--siyah); box-shadow: inset 0 0 0 1.5px var(--siyah); } .rozet-hata { background: var(--gri); } .rozet-txt { background: var(--koyu-gri); }
+.rozet-pdf { background: var(--kirmizi); } .rozet-docx { background: var(--siyah); } .rozet-udf { background: var(--beyaz); color: var(--siyah); box-shadow: inset 0 0 0 1.5px var(--siyah); } .rozet-hata { background: var(--gri); } .rozet-txt, .rozet-md { background: var(--koyu-gri); } .rozet-csv { background: #2f5d50; } .rozet-xlsx { background: #1f6b3a; }
 .birak-dugmeler { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
 .birak-dugmeler .veya { color: var(--gri); font-size: 13px; }
 .yapistir { background: var(--beyaz); border: 1px solid var(--acik-gri); border-radius: 12px; padding: 14px; margin-top: 12px; }
@@ -297,10 +297,10 @@ footer strong { color: var(--beyaz); }
       <section aria-label="Belgeler">
         <div class="birak" id="birak">
           <strong>Belgeleri buraya bırakınız</strong>
-          <div class="tur-rozetleri"><span class="rozet rozet-pdf">PDF</span><span class="rozet rozet-docx">DOCX</span><span class="rozet rozet-udf">UDF</span><span class="rozet rozet-txt">METİN</span></div>
+          <div class="tur-rozetleri"><span class="rozet rozet-pdf">PDF</span><span class="rozet rozet-docx">DOCX</span><span class="rozet rozet-udf">UDF</span><span class="rozet rozet-txt">METİN</span><span class="rozet rozet-md">MD</span><span class="rozet rozet-csv">CSV</span><span class="rozet rozet-xlsx">XLSX</span></div>
           <p>Birden çok dosya seçilebilir · Belgeler bu bilgisayardan dışarı çıkmaz</p>
           <div class="birak-dugmeler">
-            <label class="dosya-dugme"><input type="file" id="dosya-sec" multiple accept=".pdf,.docx,.udf,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"><span class="dugme-koyu">Dosya seç</span></label>
+            <label class="dosya-dugme"><input type="file" id="dosya-sec" multiple accept=".pdf,.docx,.udf,.txt,.md,.csv,.xlsx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/plain,text/markdown,text/csv"><span class="dugme-koyu">Dosya seç</span></label>
             <span class="veya">ya da</span>
             <button class="dugme-ikincil" id="yapistir-ac" type="button" aria-expanded="false" aria-controls="yapistir">Metni yapıştır</button>
           </div>
@@ -341,8 +341,8 @@ footer strong { color: var(--beyaz); }
         </fieldset>
         <fieldset>
           <legend>İndirme biçimi</legend>
-          <label class="secim"><input type="radio" name="bicim" value="ozgun" checked><span>Özgün biçimde<small>PDF → PDF, Word → Word, UDF → UDF, metin → .txt</small></span></label>
-          <label class="secim"><input type="radio" name="bicim" value="docx"><span>Tümünü Word (.docx) olarak<small>PDF ve UDF belgeleri de düzenlenebilir Word dosyasına dönüştürülür</small></span></label>
+          <label class="secim"><input type="radio" name="bicim" value="ozgun" checked><span>Özgün biçimde<small>PDF → PDF, Word → Word, UDF → UDF, MD/CSV/Excel/metin → aynı uzantı</small></span></label>
+          <label class="secim"><input type="radio" name="bicim" value="docx"><span>Tümünü Word (.docx) olarak<small>PDF, UDF, MD, CSV ve Excel de düzenlenebilir Word dosyasına dönüştürülür</small></span></label>
         </fieldset>
         <fieldset>
           <legend><label for="ozel-liste">Özel liste</label></legend>
@@ -425,7 +425,7 @@ footer strong { color: var(--beyaz); }
 <footer>
   <div class="kap">
     <div>
-      <p><strong>Süzgeç</strong> sürüm 1.3.0 · © 2026 IsThisLegal. Tüm ticari kullanım hakları IsThisLegal'e aittir; kaynak kodu açık, bireysel ve ticari olmayan kullanım ücretsizdir (PolyForm Noncommercial 1.0.0). Belgeler yalnızca bu tarayıcı penceresinin belleğinde işlenir; sayfanın güvenlik politikası (CSP) her türlü ağ bağlantısını engeller. Pencere kapatıldığında tüm veriler silinir.</p>
+      <p><strong>Süzgeç</strong> sürüm 1.4.0 · © 2026 IsThisLegal. Tüm ticari kullanım hakları IsThisLegal'e aittir; kaynak kodu açık, bireysel ve ticari olmayan kullanım ücretsizdir (PolyForm Noncommercial 1.0.0). Belgeler yalnızca bu tarayıcı penceresinin belleğinde işlenir; sayfanın güvenlik politikası (CSP) her türlü ağ bağlantısını engeller. Pencere kapatıldığında tüm veriler silinir.</p>
       <p>Otomatik tespit, kişisel verilerin tamamının yakalanacağını güvence altına almaz; çıktıların paylaşılmadan önce kullanıcı tarafından kontrol edilmesi gerekmektedir. Etiketleme yöntemi ve eşleme tablosunun saklanması hâlinde elde edilen sonuç, anonim hâle getirme değil takma adlandırma niteliğinde olabilir.</p>
     </div>
     <div class="imza-kutu">
@@ -1181,7 +1181,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
   root.Suzgec = root.Suzgec || {};
   root.Suzgec.MetinHaritasi = MetinHaritasi;
-})(typeof self !== 'undefined' ? self : this);
+  if (typeof module !== 'undefined' && module.exports) module.exports = MetinHaritasi;
+})(typeof self !== 'undefined' ? self : typeof global !== 'undefined' ? global : this);
 
 </script>
 <!-- Süzgeç: Word işleyici -->
@@ -1846,8 +1847,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 <script>
 /*
  * Süzgeç — Düz metin işleyici
- * Yapıştırılan metinler ve .txt dosyaları için. Metin olduğu gibi okunur; temizlenmiş hâli
- * UTF-8 (BOM'lu) düz metin olarak yazılır.
+ * Yapıştırılan metinler, .txt ve .md (Markdown) dosyaları için. Metin olduğu gibi okunur;
+ * temizlenmiş hâli UTF-8 (BOM'lu) olarak yazılır. Çıktı uzantısı çağıran tarafça seçilir.
  */
 (function (root) {
   'use strict';
@@ -1885,6 +1886,355 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
   root.Suzgec = root.Suzgec || {};
   root.Suzgec.metin = { oku: oku, yaz: yaz, temizMetinUret: temizMetinUret, uzanti: 'txt', mime: 'text/plain;charset=utf-8' };
+})(typeof self !== 'undefined' ? self : this);
+
+</script>
+<!-- Süzgeç: CSV işleyici -->
+<script>
+/*
+ * Süzgeç — CSV işleyici
+ * Virgül veya noktalı virgül ayırıcılı CSV dosyalarını satır/hücre yapısını
+ * koruyarak tarar ve temizler. Metin haritası, her hücreyi ayrı bir parça gibi işler.
+ */
+(function (root) {
+  'use strict';
+
+  function coz(arrayBuffer) {
+    var bayt = new Uint8Array(arrayBuffer);
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(bayt); }
+    catch (e) {
+      try { return new TextDecoder('windows-1254').decode(bayt); } catch (e2) { return new TextDecoder('utf-8').decode(bayt); }
+    }
+  }
+
+  function Hucre(deger) { this._t = deger == null ? '' : String(deger); }
+  Object.defineProperty(Hucre.prototype, 'textContent', {
+    get: function () { return this._t; },
+    set: function (v) { this._t = v == null ? '' : String(v); }
+  });
+
+  function ayiriciSec(metin) {
+    var ilk = metin.split(/\r\n|\n|\r/)[0] || '';
+    var virgul = 0, noktali = 0, tirnak = false;
+    for (var i = 0; i < ilk.length; i++) {
+      var c = ilk.charAt(i);
+      if (c === '"') tirnak = !tirnak;
+      else if (!tirnak) {
+        if (c === ',') virgul++;
+        else if (c === ';') noktali++;
+      }
+    }
+    return noktali > virgul ? ';' : ',';
+  }
+
+  function csvAyikla(metin, ayirici) {
+    var satirlar = [], satir = [], alan = '', i = 0, tirnak = false;
+    while (i < metin.length) {
+      var c = metin.charAt(i);
+      if (tirnak) {
+        if (c === '"') {
+          if (metin.charAt(i + 1) === '"') { alan += '"'; i += 2; continue; }
+          tirnak = false; i++; continue;
+        }
+        alan += c; i++; continue;
+      }
+      if (c === '"') { tirnak = true; i++; continue; }
+      if (c === ayirici) { satir.push(alan); alan = ''; i++; continue; }
+      if (c === '\n') { satir.push(alan); satirlar.push(satir); satir = []; alan = ''; i++; continue; }
+      if (c === '\r') { i++; continue; }
+      alan += c; i++;
+    }
+    if (tirnak) throw new Error('CSV dosyasında kapanmamış tırnak işareti var.');
+    if (alan.length || satir.length) { satir.push(alan); satirlar.push(satir); }
+    // Dosya sonundaki tek boş satırı yok say
+    if (satirlar.length && satirlar[satirlar.length - 1].length === 1 && satirlar[satirlar.length - 1][0] === '') satirlar.pop();
+    return satirlar;
+  }
+
+  function csvYaz(satirlar, ayirici) {
+    function alanYaz(s) {
+      s = String(s == null ? '' : s);
+      if (/["\r\n]/.test(s) || s.indexOf(ayirici) >= 0) return '"' + s.replace(/"/g, '""') + '"';
+      return s;
+    }
+    return satirlar.map(function (satir) {
+      return satir.map(alanYaz).join(ayirici);
+    }).join('\r\n');
+  }
+
+  async function oku(arrayBuffer) {
+    var ham = coz(arrayBuffer).replace(/^\uFEFF/, '');
+    var uyarilar = [];
+    if (!ham.trim()) uyarilar.push('CSV dosyası boş görünüyor.');
+    var ayirici = ayiriciSec(ham);
+    var hamSatirlar = csvAyikla(ham, ayirici);
+    var harita = new root.Suzgec.MetinHaritasi();
+    var satirlar = [];
+    for (var r = 0; r < hamSatirlar.length; r++) {
+      var satir = [], hucreler = hamSatirlar[r];
+      for (var c = 0; c < hucreler.length; c++) {
+        var h = new Hucre(hucreler[c]);
+        satir.push(h);
+        harita.ekle(h);
+        if (c + 1 < hucreler.length) harita.ayirici('\t');
+      }
+      satirlar.push(satir);
+      if (r + 1 < hamSatirlar.length) harita.ayirici('\n');
+    }
+    return { tur: 'csv', ayirici: ayirici, satirlar: satirlar, harita: harita, metin: harita.bitir(), uyarilar: uyarilar };
+  }
+
+  async function yaz(belge, bulgular, mod) {
+    var C = root.Suzgec.core;
+    belge.harita.uygula(bulgular, function (b) { return C.yerineKonacak(b, mod); });
+    var satirlar = belge.satirlar.map(function (satir) {
+      return satir.map(function (h) { return h.textContent; });
+    });
+    return new TextEncoder().encode('\uFEFF' + csvYaz(satirlar, belge.ayirici));
+  }
+
+  var api = {
+    oku: oku, yaz: yaz, ayikla: csvAyikla, yazdir: csvYaz, ayiriciSec: ayiriciSec,
+    uzanti: 'csv', mime: 'text/csv;charset=utf-8'
+  };
+  root.Suzgec = root.Suzgec || {};
+  root.Suzgec.csv = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof self !== 'undefined' ? self : typeof global !== 'undefined' ? global : this);
+
+</script>
+<!-- Süzgeç: Excel işleyici -->
+<script>
+/*
+ * Süzgeç — Excel (.xlsx) işleyici
+ * Çalışma sayfalarındaki metin ve sayısal hücreleri tarar; yapıyı JSZip ile
+ * koruyarak temizler. Paylaşılan dizgede kalan kişisel veriyi silmek için
+ * değiştirilen hücreler satır içi metne çevrilir, kullanılmayan dizgeler temizlenir.
+ */
+(function (root) {
+  'use strict';
+  var SS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+  var DOC_REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+
+  function Hucre(deger) { this._t = deger == null ? '' : String(deger); this.orijinal = this._t; }
+  Object.defineProperty(Hucre.prototype, 'textContent', {
+    get: function () { return this._t; },
+    set: function (v) { this._t = v == null ? '' : String(v); }
+  });
+
+  function xmlOku(str) {
+    var doc = new DOMParser().parseFromString(str, 'application/xml');
+    if (doc.getElementsByTagName('parsererror').length) throw new Error('Excel XML okunamadı.');
+    return doc;
+  }
+  function xmlYaz(doc) {
+    var s = new XMLSerializer().serializeToString(doc);
+    if (s.indexOf('<?xml') !== 0) s = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n' + s;
+    return s;
+  }
+  function yerel(el, ad) {
+    return el.getElementsByTagNameNS(SS, ad).length
+      ? el.getElementsByTagNameNS(SS, ad)
+      : el.getElementsByTagName(ad);
+  }
+  function ilkYerel(el, ad) {
+    var liste = yerel(el, ad);
+    return liste.length ? liste[0] : null;
+  }
+  function metinTopla(el) {
+    if (!el) return '';
+    var tler = el.getElementsByTagNameNS(SS, 't');
+    if (!tler.length) tler = el.getElementsByTagName('t');
+    var out = '';
+    for (var i = 0; i < tler.length; i++) out += tler[i].textContent || '';
+    return out;
+  }
+  function refCoz(ref) {
+    var m = /^([A-Za-z]+)(\d+)$/.exec(ref || '');
+    if (!m) return { col: 0, row: 0 };
+    var col = 0, harf = m[1].toUpperCase();
+    for (var i = 0; i < harf.length; i++) col = col * 26 + (harf.charCodeAt(i) - 64);
+    return { col: col, row: parseInt(m[2], 10) };
+  }
+  function hucreSirala(a, b) {
+    var aa = refCoz(a.ref), bb = refCoz(b.ref);
+    return aa.row - bb.row || aa.col - bb.col;
+  }
+
+  function paylasilanOku(doc) {
+    if (!doc) return [];
+    var si = yerel(doc.documentElement, 'si');
+    var out = [];
+    for (var i = 0; i < si.length; i++) out.push(metinTopla(si[i]));
+    return out;
+  }
+
+  function hucreMetni(c, paylasilan) {
+    var tip = c.getAttribute('t') || '';
+    if (tip === 's') {
+      var v = ilkYerel(c, 'v');
+      var idx = v ? parseInt(v.textContent, 10) : NaN;
+      return isFinite(idx) ? (paylasilan[idx] || '') : '';
+    }
+    if (tip === 'inlineStr') return metinTopla(ilkYerel(c, 'is') || c);
+    if (tip === 'str' || tip === 'b' || tip === 'e') {
+      var vs = ilkYerel(c, 'v');
+      return vs ? String(vs.textContent || '') : '';
+    }
+    var vn = ilkYerel(c, 'v');
+    return vn ? String(vn.textContent || '') : '';
+  }
+
+  async function relHaritasi(zip) {
+    var f = zip.file('xl/_rels/workbook.xml.rels');
+    var map = {};
+    if (!f) return map;
+    var doc = xmlOku(await f.async('string'));
+    var rels = doc.getElementsByTagName('Relationship');
+    for (var i = 0; i < rels.length; i++) {
+      var id = rels[i].getAttribute('Id');
+      var hedef = rels[i].getAttribute('Target') || '';
+      if (!id || !hedef) continue;
+      if (hedef.indexOf('/') === 0) map[id] = hedef.replace(/^\//, '');
+      else map[id] = 'xl/' + hedef.replace(/^\.\//, '');
+    }
+    return map;
+  }
+
+  async function oku(arrayBuffer) {
+    var zip = await JSZip.loadAsync(arrayBuffer);
+    if (!zip.file('xl/workbook.xml')) throw new Error('Geçerli bir Excel (.xlsx) dosyası değil.');
+    var uyarilar = [];
+    var wb = xmlOku(await zip.file('xl/workbook.xml').async('string'));
+    var paylasilan = [];
+    var sstDosya = zip.file('xl/sharedStrings.xml');
+    var sstDoc = null;
+    if (sstDosya) {
+      sstDoc = xmlOku(await sstDosya.async('string'));
+      paylasilan = paylasilanOku(sstDoc);
+    }
+    var idYol = await relHaritasi(zip);
+    var sheetEls = yerel(wb.documentElement, 'sheet');
+    var harita = new root.Suzgec.MetinHaritasi();
+    var sayfalar = [];
+    var oncekiSatir = null;
+
+    for (var s = 0; s < sheetEls.length; s++) {
+      var ad = sheetEls[s].getAttribute('name') || ('Sayfa' + (s + 1));
+      var rid = sheetEls[s].getAttributeNS(DOC_REL, 'id') || sheetEls[s].getAttribute('r:id');
+      var yol = rid && idYol[rid];
+      if (!yol || !zip.file(yol)) {
+        uyarilar.push('Çalışma sayfası okunamadı: ' + ad);
+        continue;
+      }
+      var sdoc = xmlOku(await zip.file(yol).async('string'));
+      var hücreEls = yerel(sdoc.documentElement, 'c');
+      var kayitlar = [];
+      for (var i = 0; i < hücreEls.length; i++) {
+        var c = hücreEls[i];
+        var ref = c.getAttribute('r') || '';
+        if (!ref) continue;
+        // Formülün hesaplanmış metnini de tara; yazarken formül kaldırılır
+        var metin = hucreMetni(c, paylasilan);
+        if (!metin) continue;
+        var h = new Hucre(metin);
+        kayitlar.push({ ref: ref, el: c, hucre: h, tip: c.getAttribute('t') || '' });
+      }
+      kayitlar.sort(hucreSirala);
+      if (sayfalar.length) { harita.ayirici('\n\n'); oncekiSatir = null; }
+      harita.ayirici('[' + ad + ']\n');
+      for (var k = 0; k < kayitlar.length; k++) {
+        var kayit = kayitlar[k];
+        var yer = refCoz(kayit.ref);
+        if (oncekiSatir !== null && yer.row !== oncekiSatir) harita.ayirici('\n');
+        else if (oncekiSatir !== null && yer.row === oncekiSatir) harita.ayirici('\t');
+        harita.ekle(kayit.hucre);
+        oncekiSatir = yer.row;
+      }
+      sayfalar.push({ ad: ad, yol: yol, doc: sdoc, hucreler: kayitlar });
+    }
+
+    if (!sayfalar.length) uyarilar.push('Excel dosyasında okunabilir hücre bulunamadı.');
+    var medya = Object.keys(zip.files).some(function (n) { return /^xl\/media\//.test(n); });
+    if (medya) uyarilar.push('Dosyada gömülü görseller bulunmaktadır. Görsellerin içindeki kişisel veriler otomatik temizlenemez.');
+    return {
+      tur: 'xlsx', zip: zip, sayfalar: sayfalar, sstDoc: sstDoc, paylasilan: paylasilan,
+      harita: harita, metin: harita.bitir(), uyarilar: uyarilar
+    };
+  }
+
+  function satirlariYaz(doc, el, metin) {
+    while (el.firstChild) el.removeChild(el.firstChild);
+    el.setAttribute('t', 'inlineStr');
+    // Eski değer / formül düğümlerini temizle
+    var is = doc.createElementNS(SS, 'is');
+    var t = doc.createElementNS(SS, 't');
+    if (/^\s|\s$/.test(metin)) t.setAttributeNS('http://www.w3.org/XML/1998/namespace', 'xml:space', 'preserve');
+    t.textContent = metin;
+    is.appendChild(t);
+    el.appendChild(is);
+  }
+
+  async function yaz(belge, bulgular, mod) {
+    var C = root.Suzgec.core;
+    belge.harita.uygula(bulgular, function (b) { return C.yerineKonacak(b, mod); });
+    var zip = belge.zip;
+    var kullanilanDizge = {};
+
+    belge.sayfalar.forEach(function (sayfa) {
+      sayfa.hucreler.forEach(function (kayit) {
+        var yeni = kayit.hucre.textContent;
+        if (yeni === kayit.hucre.orijinal && kayit.tip === 's') {
+          var v = ilkYerel(kayit.el, 'v');
+          var idx = v ? parseInt(v.textContent, 10) : -1;
+          if (idx >= 0) kullanilanDizge[idx] = true;
+          return;
+        }
+        if (yeni === kayit.hucre.orijinal && kayit.tip !== 's' && kayit.tip !== 'inlineStr' && kayit.tip !== 'str') {
+          // Sayısal vb. değişmemiş hücreyi olduğu gibi bırak
+          return;
+        }
+        satirlariYaz(sayfa.doc, kayit.el, yeni);
+      });
+      zip.file(sayfa.yol, xmlYaz(sayfa.doc));
+    });
+
+    // Paylaşılan dizgede kişisel veri kalmasın: kullanılmayanları boşalt, kullanılanları olduğu gibi bırak
+    if (belge.sstDoc) {
+      var si = yerel(belge.sstDoc.documentElement, 'si');
+      for (var i = 0; i < si.length; i++) {
+        if (!kullanilanDizge[i]) {
+          while (si[i].firstChild) si[i].removeChild(si[i].firstChild);
+          var t = belge.sstDoc.createElementNS(SS, 't');
+          t.textContent = '';
+          si[i].appendChild(t);
+        }
+      }
+      belge.sstDoc.documentElement.setAttribute('count', String(si.length));
+      belge.sstDoc.documentElement.setAttribute('uniqueCount', String(si.length));
+      zip.file('xl/sharedStrings.xml', xmlYaz(belge.sstDoc));
+    }
+
+    var core = zip.file('docProps/core.xml');
+    if (core) {
+      var cd = xmlOku(await core.async('string'));
+      var hepsi = cd.getElementsByTagName('*');
+      for (var j = 0; j < hepsi.length; j++) {
+        var ad = hepsi[j].localName;
+        if (ad === 'creator' || ad === 'lastModifiedBy') hepsi[j].textContent = 'Süzgeç';
+        if (ad === 'lastPrinted') hepsi[j].textContent = '';
+      }
+      zip.file('docProps/core.xml', xmlYaz(cd));
+    }
+
+    return zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE', compressionOptions: { level: 6 } });
+  }
+
+  root.Suzgec = root.Suzgec || {};
+  root.Suzgec.xlsx = {
+    oku: oku, yaz: yaz, uzanti: 'xlsx',
+    mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+  };
 })(typeof self !== 'undefined' ? self : this);
 
 </script>
@@ -2067,7 +2417,14 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 (function () {
   'use strict';
   var S = window.Suzgec, C = S.core;
-  var MODULLER = { pdf: S.pdf, docx: S.docx, udf: S.udf, txt: S.metin };
+  var MODULLER = {
+    pdf: S.pdf, docx: S.docx, udf: S.udf,
+    txt: S.metin,
+    md: { oku: S.metin.oku, yaz: S.metin.yaz, temizMetinUret: S.metin.temizMetinUret, uzanti: 'md', mime: 'text/markdown;charset=utf-8' },
+    csv: S.csv,
+    xlsx: S.xlsx
+  };
+  var METIN_KOPYA = { txt: 1, md: 1, csv: 1 };
 
   var durum = {
     dosyalar: [], sayac: 0, tarandi: false, indirildi: false,
@@ -2143,9 +2500,18 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function turBul(ad) {
     var m = /\.([a-z0-9]+)$/i.exec(ad);
     var u = m ? m[1].toLowerCase() : '';
-    if (u === 'pdf' || u === 'docx' || u === 'udf' || u === 'txt') return u;
+    if (u === 'pdf' || u === 'docx' || u === 'udf' || u === 'txt' || u === 'md' || u === 'csv' || u === 'xlsx') return u;
     if (u === 'doc') throw new Error('Eski Word (.doc) biçimi desteklenmemektedir; lütfen belgeyi .docx olarak kaydediniz.');
-    throw new Error('Desteklenmeyen dosya türü. PDF, Word (.docx), UDF ve düz metin (.txt) dosyaları kabul edilmektedir; metni doğrudan yapıştırabilirsiniz de.');
+    if (u === 'xls') throw new Error('Eski Excel (.xls) biçimi desteklenmemektedir; lütfen belgeyi .xlsx olarak kaydediniz.');
+    throw new Error('Desteklenmeyen dosya türü. PDF, Word (.docx), UDF, Markdown (.md), Excel (.xlsx), CSV ve düz metin (.txt) dosyaları kabul edilmektedir; metni doğrudan yapıştırabilirsiniz de.');
+  }
+
+  function rozetYazi(tur) {
+    if (tur === 'txt') return 'METİN';
+    if (tur === 'md') return 'MD';
+    if (tur === 'csv') return 'CSV';
+    if (tur === 'xlsx') return 'XLSX';
+    return (tur || '?').toUpperCase();
   }
 
   async function dosyalariEkle(liste) {
@@ -2288,16 +2654,17 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
   function kartIcerigi(kart, d) {
     var ust = el('div', { class: 'kart-ust' });
-    ust.appendChild(el('span', { class: 'rozet rozet-' + (d.tur || 'hata') }, esc(d.tur === 'txt' ? 'METİN' : (d.tur || '?').toUpperCase())));
+    ust.appendChild(el('span', { class: 'rozet rozet-' + (d.tur || 'hata') }, esc(rozetYazi(d.tur))));
     ust.appendChild(el('div', { class: 'kart-ad' }, '<strong>' + esc(d.ad) + '</strong><span>' + boyutYaz(d.boyut) +
       (d.belge && d.tur === 'pdf' ? ' · ' + d.belge.sayfalar.length + ' sayfa' : '') +
+      (d.belge && d.tur === 'xlsx' ? ' · ' + d.belge.sayfalar.length + ' sayfa' : '') +
       (durum.tarandi && !d.hata ? ' · ' + seciliSay(d.bulgular) + '/' + d.bulgular.length + ' ifade temizlenecek' : '') + '</span>'));
     if (durum.tarandi && !d.hata && d.tur === 'pdf') {
       var onz = el('button', { class: 'dugme-ikincil', type: 'button' }, 'Sayfa önizlemesi ve elle karartma');
       onz.onclick = function () { pdfOnizleme(d); };
       ust.appendChild(onz);
     }
-    if (durum.tarandi && !d.hata && d.belge && d.tur === 'txt') {
+    if (durum.tarandi && !d.hata && d.belge && METIN_KOPYA[d.tur]) {
       var kop = el('button', { class: 'dugme-ikincil', type: 'button' }, 'Temiz metni kopyala');
       kop.onclick = function () {
         var t = S.metin.temizMetinUret(d.belge.metin, d.bulgular, mod());
