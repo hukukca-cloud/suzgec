@@ -502,7 +502,7 @@
     return harita;
   }
 
-  function yerineKonacak(b, mod) { return mod === 'etiket' ? b.etiket : MASKE; }
+  function yerineKonacak(b, mod) { if (b.yerine != null) return b.yerine; return mod === 'etiket' ? b.etiket : MASKE; }
 
   /** Düz metne seçili bulguları uygular. Değişiklik listesini (eski/yeni konum) de döndürür. */
   function metneUygula(text, bulgular, mod) {

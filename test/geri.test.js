@@ -36,5 +36,15 @@ t("rakamla biten ifadede ek değişmez", () => assert.strictEqual(g("[TCKN-1]'in
 t("ek düzeltmesi sayılır", () => assert.strictEqual(g("[KİŞİ-2]'ye ve [KİŞİ-1]'in").sayac.ekDuzeltildi, 2));
 t("ekUyumla: Ayşe + ye", () => assert.strictEqual(G.ekUyumla('Ayşe', 'a'), 'ye'));
 
+t('geriBulgular: konum, ek ve bilinmeyen etiket', function () {
+  var h = G.eslemeOku('Etiket;Kategori;Özgün ifade;Belge\n"[KİŞİ-1]";"Kişi adı";"Ayşe Örnek";"a.docx"\n').harita;
+  var m = "Sayın [KİŞİ-1]'ye ve [KİŞİ-9]'a.";
+  var r = G.geriBulgular(m, h);
+  assert.strictEqual(r.bulgular.length, 1);
+  assert.strictEqual(m.slice(r.bulgular[0].start, r.bulgular[0].end), "[KİŞİ-1]'ye");
+  assert.strictEqual(r.bulgular[0].yerine, "Ayşe Örnek'e");
+  assert.strictEqual(r.sayac.bilinmeyen, 1);
+});
 console.log('\n' + gecen + ' geçti, ' + kalan + ' kaldı');
 process.exit(kalan ? 1 : 0);
+

@@ -255,6 +255,10 @@ details.geri[open] > summary { margin-bottom: 14px; }
 .geri-sonuc mark.r { background: var(--kirmizi-acik); border-bottom: 2px solid var(--kirmizi); }
 .geri-aciklama { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--gri); margin: 10px 0 0; }
 .geri-aciklama i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.geri-belge-satir { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.geri-belge-satir label.dosya-dugme { margin-top: 8px; }
+#geri-belge-durum { font-size: 13px; color: var(--basari); margin-top: 8px; }
+#geri-metin.aktif { outline: 2px dashed var(--kirmizi); }
 @media (max-width: 760px) { .geri-izgara { grid-template-columns: 1fr; } }
 
 footer p { margin: 4px 0; max-width: 760px; }
@@ -387,7 +391,8 @@ footer strong { color: var(--beyaz); }
       <div class="geri-izgara">
         <div>
           <label class="baslik" for="geri-metin">1. Etiketli metin</label>
-          <textarea id="geri-metin" placeholder="Örn. [KİŞİ-1]'nin talebi üzerine [KİŞİ-2]'ye ihtarname gönderilmiştir."></textarea>
+          <textarea id="geri-metin" placeholder="Yapıştırın ya da Word/UDF dosyasını buraya bırakın. Örn. [KİŞİ-1]'nin talebi üzerine [KİŞİ-2]'ye ihtarname gönderilmiştir."></textarea>
+          <div class="geri-belge-satir"><label class="dosya-dugme"><input type="file" id="geri-belge" accept=".docx,.udf,.txt"><span class="dugme-ikincil">Word ya da UDF yükle</span></label><span id="geri-belge-durum"></span></div>
         </div>
         <div>
           <label class="baslik" for="geri-csv">2. Eşleme tablosu</label>
@@ -400,6 +405,7 @@ footer strong { color: var(--beyaz); }
       <div class="satir">
         <button class="dugme" id="geri-yap" type="button">Geri yerleştir</button>
         <button class="dugme-ikincil" id="geri-kopyala" type="button" disabled>Kopyala</button>
+        <button class="dugme" id="geri-belge-indir" type="button" hidden>Belgeyi indir</button>
         <button class="dugme-ikincil" id="geri-indir" type="button" disabled>Metni indir (.txt)</button>
         <button class="dugme-metin" id="geri-temizle" type="button">Sıfırla</button>
       </div>

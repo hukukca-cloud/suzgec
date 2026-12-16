@@ -255,6 +255,10 @@ details.geri[open] > summary { margin-bottom: 14px; }
 .geri-sonuc mark.r { background: var(--kirmizi-acik); border-bottom: 2px solid var(--kirmizi); }
 .geri-aciklama { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--gri); margin: 10px 0 0; }
 .geri-aciklama i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.geri-belge-satir { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.geri-belge-satir label.dosya-dugme { margin-top: 8px; }
+#geri-belge-durum { font-size: 13px; color: var(--basari); margin-top: 8px; }
+#geri-metin.aktif { outline: 2px dashed var(--kirmizi); }
 @media (max-width: 760px) { .geri-izgara { grid-template-columns: 1fr; } }
 
 footer p { margin: 4px 0; max-width: 760px; }
@@ -387,7 +391,8 @@ footer strong { color: var(--beyaz); }
       <div class="geri-izgara">
         <div>
           <label class="baslik" for="geri-metin">1. Etiketli metin</label>
-          <textarea id="geri-metin" placeholder="Örn. [KİŞİ-1]'nin talebi üzerine [KİŞİ-2]'ye ihtarname gönderilmiştir."></textarea>
+          <textarea id="geri-metin" placeholder="Yapıştırın ya da Word/UDF dosyasını buraya bırakın. Örn. [KİŞİ-1]'nin talebi üzerine [KİŞİ-2]'ye ihtarname gönderilmiştir."></textarea>
+          <div class="geri-belge-satir"><label class="dosya-dugme"><input type="file" id="geri-belge" accept=".docx,.udf,.txt"><span class="dugme-ikincil">Word ya da UDF yükle</span></label><span id="geri-belge-durum"></span></div>
         </div>
         <div>
           <label class="baslik" for="geri-csv">2. Eşleme tablosu</label>
@@ -400,6 +405,7 @@ footer strong { color: var(--beyaz); }
       <div class="satir">
         <button class="dugme" id="geri-yap" type="button">Geri yerleştir</button>
         <button class="dugme-ikincil" id="geri-kopyala" type="button" disabled>Kopyala</button>
+        <button class="dugme" id="geri-belge-indir" type="button" hidden>Belgeyi indir</button>
         <button class="dugme-ikincil" id="geri-indir" type="button" disabled>Metni indir (.txt)</button>
         <button class="dugme-metin" id="geri-temizle" type="button">Sıfırla</button>
       </div>
@@ -424,7 +430,7 @@ footer strong { color: var(--beyaz); }
 <footer>
   <div class="kap">
     <div>
-      <p><strong>Süzgeç</strong> sürüm 1.3.1 · © 2026 IsThisLegal · Bireysel ve ticari olmayan kullanım ücretsizdir (PolyForm Noncommercial 1.0.0). Belgeler yalnızca bu pencerede işlenir, ağ bağlantısı kapalıdır.</p>
+      <p><strong>Süzgeç</strong> sürüm 1.4.0 · © 2026 IsThisLegal · Bireysel ve ticari olmayan kullanım ücretsizdir (PolyForm Noncommercial 1.0.0). Belgeler yalnızca bu pencerede işlenir, ağ bağlantısı kapalıdır.</p>
       <p>Araç her kişisel veriyi yakalayamayabilir; paylaşmadan önce kontrol edin. Etiketleme, anonimleştirme değil takma adlandırma sayılabilir.</p>
     </div>
     <div class="imza-kutu">
@@ -1053,7 +1059,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     return harita;
   }
 
-  function yerineKonacak(b, mod) { return mod === 'etiket' ? b.etiket : MASKE; }
+  function yerineKonacak(b, mod) { if (b.yerine != null) return b.yerine; return mod === 'etiket' ? b.etiket : MASKE; }
 
   /** Düz metne seçili bulguları uygular. Değişiklik listesini (eski/yeni konum) de döndürür. */
   function metneUygula(text, bulgular, mod) {
@@ -2038,7 +2044,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         var yeniEk = ek ? ekUyumla(kayit.ifade, ek) : null;
         var yeni = kayit.ifade + (ek ? kesme + yeniEk : '');
         var ekDegisti = !!(ek && yeniEk !== ek);
-        parcalar.push({ tur: 'yerlesti', metin: yeni, etiket: anahtar, eski: metin.slice(bas, bitis), ekDegisti: ekDegisti });
+        parcalar.push({ tur: 'yerlesti', metin: yeni, etiket: anahtar, eski: metin.slice(bas, bitis), ekDegisti: ekDegisti, bas: bas, bitis: bitis });
         cikti += yeni; sayac.yerlesti++;
         if (ekDegisti) sayac.ekDuzeltildi++;
         sayac.farkliEtiket[anahtar] = true;
@@ -2052,7 +2058,19 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     return { metin: cikti, parcalar: parcalar, sayac: sayac };
   }
 
-  var api = { eslemeOku: eslemeOku, geriYerlestir: geriYerlestir, ekUyumla: ekUyumla, csvSatirlari: csvSatirlari };
+  /**
+   * Word/UDF belgesine geri yerleştirme için: etiketlerin belge metnindeki konumlarını ve yerine
+   * konacak özgün ifadeyi Süzgeç'in yazıcılarının anladığı "bulgu" biçiminde döndürür.
+   */
+  function geriBulgular(metin, harita) {
+    var r = geriYerlestir(metin, harita);
+    var bulgular = r.parcalar.filter(function (p) { return p.tur === 'yerlesti'; }).map(function (p) {
+      return { start: p.bas, end: p.bitis, text: p.eski, secili: true, yerine: p.metin };
+    });
+    return { bulgular: bulgular, sayac: r.sayac };
+  }
+
+  var api = { eslemeOku: eslemeOku, geriYerlestir: geriYerlestir, geriBulgular: geriBulgular, ekUyumla: ekUyumla, csvSatirlari: csvSatirlari };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else { root.Suzgec = root.Suzgec || {}; root.Suzgec.geri = api; }
 })(typeof self !== 'undefined' ? self : this);
@@ -2716,7 +2734,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
   /* ---------- Geri yerleştir ---------- */
 
-  var geri = { harita: null, sonuc: null };
+  var geri = { harita: null, sonuc: null, belge: null };
   function geriDurum(metin, tur) { var d = $('#geri-durum'); d.textContent = metin; d.className = 'durum' + (tur ? ' ' + tur : ''); }
   async function geriTabloOku(dosya) {
     if (!dosya) return;
@@ -2739,6 +2757,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }).join('');
     kutu.hidden = false; $('#geri-aciklama').hidden = false;
     $('#geri-kopyala').disabled = $('#geri-indir').disabled = false;
+    var bi = $('#geri-belge-indir');
+    if (geri.belge && geri.belge.tur !== 'txt') { bi.hidden = false; bi.textContent = geri.belge.tur === 'udf' ? 'UDF olarak indir' : 'Word olarak indir'; }
+    else bi.hidden = true;
     var s = r.sayac;
     if (!s.yerlesti && !s.bilinmeyen) { geriDurum('Metinde Süzgeç etiketi bulunamadı.', 'uyari'); return; }
     geriDurum(s.yerlesti + ' etiket yerleştirildi' + (s.ekDuzeltildi ? ', ' + s.ekDuzeltildi + ' hâl eki düzeltildi' : '') +
@@ -2750,6 +2771,39 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     var d = $('#geri-csv-durum'); d.className = ''; d.textContent = 'Tabloyu seçin ya da buraya bırakın';
     $('#geri-sonuc').innerHTML = ''; $('#geri-sonuc').hidden = true; $('#geri-aciklama').hidden = true;
     $('#geri-kopyala').disabled = $('#geri-indir').disabled = true; geriDurum('', '');
+    geriBelgeBirak();
+  }
+  function geriBelgeBirak() {
+    geri.belge = null; $('#geri-belge').value = ''; $('#geri-belge-durum').textContent = ''; $('#geri-belge-indir').hidden = true;
+  }
+  async function geriBelgeOku(dosya) {
+    if (!dosya) return;
+    try {
+      var tur = turBul(dosya.name);
+      if (tur === 'pdf') { geriDurum('PDF\'e geri yerleştirme yapılamıyor; Word (.docx) ya da UDF yükleyin.', 'uyari'); return; }
+      var buf = await dosya.arrayBuffer();
+      var b = await MODULLER[tur].oku(buf);
+      geri.belge = { tur: tur, buf: buf, ad: dosya.name, metin: b.metin };
+      $('#geri-metin').value = b.metin;
+      $('#geri-belge-durum').textContent = '✓ ' + dosya.name;
+      $('#geri-belge-indir').hidden = true;
+      geriDurum(tur === 'txt' ? 'Metin yüklendi.' : 'Belge yüklendi. Geri yerleştirdikten sonra aynı biçimde indirebilirsiniz.', '');
+    } catch (e) { geriDurum(e.message || String(e), 'hata'); }
+  }
+  async function geriBelgeIndir() {
+    if (!geri.belge || !geri.harita) return;
+    var b = $('#geri-belge-indir'), eski = b.textContent;
+    b.disabled = true; b.textContent = 'Hazırlanıyor…';
+    try {
+      var modul = MODULLER[geri.belge.tur];
+      var taze = await modul.oku(geri.belge.buf.slice(0));
+      var r = S.geri.geriBulgular(taze.metin, geri.harita);
+      var veri = await modul.yaz(taze, r.bulgular, 'geri', { isaretle: false });
+      var kok = geri.belge.ad.replace(/\.[^.]+$/, '').replace(/_suzgec$/i, '');
+      indirBaslat(veri, kok + '_geri.' + modul.uzanti, modul.mime);
+      geriDurum(r.sayac.yerlesti + ' etiket belgeye yerleştirildi ve indirildi. Göndermeden önce açıp okuyun.', 'basari');
+    } catch (e) { console.error(e); geriDurum('Belge hazırlanamadı: ' + (e.message || e), 'hata'); }
+    finally { b.disabled = false; b.textContent = eski; }
   }
   function geriBaslat() {
     if (!S.geri || !$('#geri')) return;
@@ -2759,6 +2813,15 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     ['dragleave', 'drop'].forEach(function (t) { alan.addEventListener(t, function (e) { e.preventDefault(); e.stopPropagation(); alan.classList.remove('aktif'); }); });
     alan.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files[0]) geriTabloOku(e.dataTransfer.files[0]); });
     $('#geri-yap').addEventListener('click', geriYap);
+    $('#geri-belge').addEventListener('change', function (e) { var f = e.target.files[0]; geriBelgeOku(f); });
+    $('#geri-belge-indir').addEventListener('click', geriBelgeIndir);
+    var gm = $('#geri-metin');
+    gm.addEventListener('input', function () {
+      if (geri.belge && gm.value !== geri.belge.metin) { geriBelgeBirak(); geriDurum('Metni değiştirdiniz; sonuç belge olarak değil metin olarak alınır.', 'uyari'); }
+    });
+    ['dragenter', 'dragover'].forEach(function (t) { gm.addEventListener(t, function (e) { if (e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') >= 0) { e.preventDefault(); e.stopPropagation(); gm.classList.add('aktif'); } }); });
+    ['dragleave', 'drop'].forEach(function (t) { gm.addEventListener(t, function () { gm.classList.remove('aktif'); }); });
+    gm.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) { e.preventDefault(); e.stopPropagation(); geriBelgeOku(e.dataTransfer.files[0]); } });
     $('#geri-temizle').addEventListener('click', geriTemizle);
     $('#geri-kopyala').addEventListener('click', function () {
       if (!geri.sonuc) return;

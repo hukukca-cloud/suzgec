@@ -654,7 +654,7 @@
 
   /* ---------- Geri yerleştir ---------- */
 
-  var geri = { harita: null, sonuc: null };
+  var geri = { harita: null, sonuc: null, belge: null };
   function geriDurum(metin, tur) { var d = $('#geri-durum'); d.textContent = metin; d.className = 'durum' + (tur ? ' ' + tur : ''); }
   async function geriTabloOku(dosya) {
     if (!dosya) return;
@@ -677,6 +677,9 @@
     }).join('');
     kutu.hidden = false; $('#geri-aciklama').hidden = false;
     $('#geri-kopyala').disabled = $('#geri-indir').disabled = false;
+    var bi = $('#geri-belge-indir');
+    if (geri.belge && geri.belge.tur !== 'txt') { bi.hidden = false; bi.textContent = geri.belge.tur === 'udf' ? 'UDF olarak indir' : 'Word olarak indir'; }
+    else bi.hidden = true;
     var s = r.sayac;
     if (!s.yerlesti && !s.bilinmeyen) { geriDurum('Metinde Süzgeç etiketi bulunamadı.', 'uyari'); return; }
     geriDurum(s.yerlesti + ' etiket yerleştirildi' + (s.ekDuzeltildi ? ', ' + s.ekDuzeltildi + ' hâl eki düzeltildi' : '') +
@@ -688,6 +691,39 @@
     var d = $('#geri-csv-durum'); d.className = ''; d.textContent = 'Tabloyu seçin ya da buraya bırakın';
     $('#geri-sonuc').innerHTML = ''; $('#geri-sonuc').hidden = true; $('#geri-aciklama').hidden = true;
     $('#geri-kopyala').disabled = $('#geri-indir').disabled = true; geriDurum('', '');
+    geriBelgeBirak();
+  }
+  function geriBelgeBirak() {
+    geri.belge = null; $('#geri-belge').value = ''; $('#geri-belge-durum').textContent = ''; $('#geri-belge-indir').hidden = true;
+  }
+  async function geriBelgeOku(dosya) {
+    if (!dosya) return;
+    try {
+      var tur = turBul(dosya.name);
+      if (tur === 'pdf') { geriDurum('PDF\'e geri yerleştirme yapılamıyor; Word (.docx) ya da UDF yükleyin.', 'uyari'); return; }
+      var buf = await dosya.arrayBuffer();
+      var b = await MODULLER[tur].oku(buf);
+      geri.belge = { tur: tur, buf: buf, ad: dosya.name, metin: b.metin };
+      $('#geri-metin').value = b.metin;
+      $('#geri-belge-durum').textContent = '✓ ' + dosya.name;
+      $('#geri-belge-indir').hidden = true;
+      geriDurum(tur === 'txt' ? 'Metin yüklendi.' : 'Belge yüklendi. Geri yerleştirdikten sonra aynı biçimde indirebilirsiniz.', '');
+    } catch (e) { geriDurum(e.message || String(e), 'hata'); }
+  }
+  async function geriBelgeIndir() {
+    if (!geri.belge || !geri.harita) return;
+    var b = $('#geri-belge-indir'), eski = b.textContent;
+    b.disabled = true; b.textContent = 'Hazırlanıyor…';
+    try {
+      var modul = MODULLER[geri.belge.tur];
+      var taze = await modul.oku(geri.belge.buf.slice(0));
+      var r = S.geri.geriBulgular(taze.metin, geri.harita);
+      var veri = await modul.yaz(taze, r.bulgular, 'geri', { isaretle: false });
+      var kok = geri.belge.ad.replace(/\.[^.]+$/, '').replace(/_suzgec$/i, '');
+      indirBaslat(veri, kok + '_geri.' + modul.uzanti, modul.mime);
+      geriDurum(r.sayac.yerlesti + ' etiket belgeye yerleştirildi ve indirildi. Göndermeden önce açıp okuyun.', 'basari');
+    } catch (e) { console.error(e); geriDurum('Belge hazırlanamadı: ' + (e.message || e), 'hata'); }
+    finally { b.disabled = false; b.textContent = eski; }
   }
   function geriBaslat() {
     if (!S.geri || !$('#geri')) return;
@@ -697,6 +733,15 @@
     ['dragleave', 'drop'].forEach(function (t) { alan.addEventListener(t, function (e) { e.preventDefault(); e.stopPropagation(); alan.classList.remove('aktif'); }); });
     alan.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files[0]) geriTabloOku(e.dataTransfer.files[0]); });
     $('#geri-yap').addEventListener('click', geriYap);
+    $('#geri-belge').addEventListener('change', function (e) { var f = e.target.files[0]; geriBelgeOku(f); });
+    $('#geri-belge-indir').addEventListener('click', geriBelgeIndir);
+    var gm = $('#geri-metin');
+    gm.addEventListener('input', function () {
+      if (geri.belge && gm.value !== geri.belge.metin) { geriBelgeBirak(); geriDurum('Metni değiştirdiniz; sonuç belge olarak değil metin olarak alınır.', 'uyari'); }
+    });
+    ['dragenter', 'dragover'].forEach(function (t) { gm.addEventListener(t, function (e) { if (e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') >= 0) { e.preventDefault(); e.stopPropagation(); gm.classList.add('aktif'); } }); });
+    ['dragleave', 'drop'].forEach(function (t) { gm.addEventListener(t, function () { gm.classList.remove('aktif'); }); });
+    gm.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) { e.preventDefault(); e.stopPropagation(); geriBelgeOku(e.dataTransfer.files[0]); } });
     $('#geri-temizle').addEventListener('click', geriTemizle);
     $('#geri-kopyala').addEventListener('click', function () {
       if (!geri.sonuc) return;

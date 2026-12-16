@@ -51,6 +51,7 @@ Tutarlı etiketleme ile temizlenen metni yapay zekaya verdikten sonra gelen ceva
 
 1. **Temizle ve indir** dediğinizde zip dosyasında temiz belgeyle birlikte eşleme tablosu da iner (`suzgec_esleme_tablosu_GIZLI.csv`). Tutarlı etiketleme ve tablo indirme varsayılan olarak açıktır; istemezseniz Ayarlar'dan kapatabilirsiniz.
 2. Yapay zekanın etiketli cevabını **Geri yerleştir** bölümüne yapıştırın ve eşleme tablosunu seçin.
+   Cevap Word (.docx) ya da UDF dosyasıysa **Word ya da UDF yükle** ile dosyayı da yükleyebilirsiniz; geri yerleştirme sonrasında belge, biçimi korunarak aynı türde (`..._geri.docx` / `..._geri.udf`) indirilir.
 3. Etiketler özgün ifadelerle değiştirilir; sonucu kopyalayabilir ya da `.txt` olarak indirebilirsiniz.
 
 - **Hâl ekleri:** `[KİŞİ-2]'ye` gibi yazımlarda ek, yerleştirilen kelimeye göre yeniden kurulur (ör. `Mehmet Demir'e`, `Ali Koç'un`, `Ali Koç'ta`). Yönelme, belirtme, ilgi, bulunma, ayrılma ve vasıta ekleri desteklenir; diğer ekler olduğu gibi bırakılır.

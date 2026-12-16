@@ -147,7 +147,7 @@
         var yeniEk = ek ? ekUyumla(kayit.ifade, ek) : null;
         var yeni = kayit.ifade + (ek ? kesme + yeniEk : '');
         var ekDegisti = !!(ek && yeniEk !== ek);
-        parcalar.push({ tur: 'yerlesti', metin: yeni, etiket: anahtar, eski: metin.slice(bas, bitis), ekDegisti: ekDegisti });
+        parcalar.push({ tur: 'yerlesti', metin: yeni, etiket: anahtar, eski: metin.slice(bas, bitis), ekDegisti: ekDegisti, bas: bas, bitis: bitis });
         cikti += yeni; sayac.yerlesti++;
         if (ekDegisti) sayac.ekDuzeltildi++;
         sayac.farkliEtiket[anahtar] = true;
@@ -161,7 +161,19 @@
     return { metin: cikti, parcalar: parcalar, sayac: sayac };
   }
 
-  var api = { eslemeOku: eslemeOku, geriYerlestir: geriYerlestir, ekUyumla: ekUyumla, csvSatirlari: csvSatirlari };
+  /**
+   * Word/UDF belgesine geri yerleştirme için: etiketlerin belge metnindeki konumlarını ve yerine
+   * konacak özgün ifadeyi Süzgeç'in yazıcılarının anladığı "bulgu" biçiminde döndürür.
+   */
+  function geriBulgular(metin, harita) {
+    var r = geriYerlestir(metin, harita);
+    var bulgular = r.parcalar.filter(function (p) { return p.tur === 'yerlesti'; }).map(function (p) {
+      return { start: p.bas, end: p.bitis, text: p.eski, secili: true, yerine: p.metin };
+    });
+    return { bulgular: bulgular, sayac: r.sayac };
+  }
+
+  var api = { eslemeOku: eslemeOku, geriYerlestir: geriYerlestir, geriBulgular: geriBulgular, ekUyumla: ekUyumla, csvSatirlari: csvSatirlari };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else { root.Suzgec = root.Suzgec || {}; root.Suzgec.geri = api; }
 })(typeof self !== 'undefined' ? self : this);
