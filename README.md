@@ -49,7 +49,7 @@ Kurum, şirket ve üniversite adları (ör. "… Ticaret A.Ş.", "… Üniversit
 
 Tutarlı etiketleme ile temizlenen metni yapay zekaya verdikten sonra gelen cevaptaki etiketler, sayfanın altındaki **Geri yerleştir** bölümünde gerçek ifadelere geri çevrilebilir:
 
-1. Temizleme sırasında **Eşleme tablosunu da indir** seçeneğini işaretleyin (`suzgec_esleme_tablosu_GIZLI.csv`).
+1. **Temizle ve indir** dediğinizde zip dosyasında temiz belgeyle birlikte eşleme tablosu da iner (`suzgec_esleme_tablosu_GIZLI.csv`). Tutarlı etiketleme ve tablo indirme varsayılan olarak açıktır; istemezseniz Ayarlar'dan kapatabilirsiniz.
 2. Yapay zekanın etiketli cevabını **Geri yerleştir** bölümüne yapıştırın ve eşleme tablosunu seçin.
 3. Etiketler özgün ifadelerle değiştirilir; sonucu kopyalayabilir ya da `.txt` olarak indirebilirsiniz.
 
