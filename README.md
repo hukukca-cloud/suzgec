@@ -1,8 +1,8 @@
 # Süzgeç
 
-**PDF, Word (.docx) ve UYAP Doküman Formatı (.udf) belgeleri için çevrimdışı, açık kaynak kişisel veri temizleme aracı.**
+**PDF, Word (.docx), UYAP Doküman Formatı (.udf), Markdown (.md), Excel (.xlsx) ve CSV belgeleri için çevrimdışı, açık kaynak kişisel veri temizleme aracı.**
 
-Süzgeç; dilekçe, karar, sözleşme ve benzeri belgelerde yer alan kişisel verileri tespit ederek karartır ya da tutarlı etiketlerle değiştirir. Araç tek bir HTML dosyasından ibarettir; kurulum gerektirmez, internet bağlantısı kullanmaz ve belgeleri herhangi bir sunucuya iletmez.
+Süzgeç; dilekçe, karar, sözleşme, tablo ve benzeri belgelerde yer alan kişisel verileri tespit ederek karartır ya da tutarlı etiketlerle değiştirir. Araç tek bir HTML dosyasından ibarettir; kurulum gerektirmez, internet bağlantısı kullanmaz ve belgeleri herhangi bir sunucuya iletmez.
 
 ---
 
@@ -10,12 +10,12 @@ Süzgeç; dilekçe, karar, sözleşme ve benzeri belgelerde yer alan kişisel ve
 
 1. [`dist/suzgec.html`](dist/suzgec.html) dosyasını indiriniz.
 2. Dosyayı güncel bir tarayıcıda (Chrome, Edge, Firefox, Safari) çift tıklayarak açınız. İsterseniz bilgisayarınızın internet bağlantısını kesebilirsiniz; araç aynı şekilde çalışır.
-3. Belgeleri sürükleyip bırakınız veya **Dosya seç** düğmesini kullanınız. Dosya yerine doğrudan metin de işlenebilir: **Metni yapıştır** düğmesiyle açılan alana metni yapıştırıp **Listeye ekle** deyiniz. Düz metin (.txt) dosyaları da kabul edilir; temizlenmiş metin, kartındaki **Temiz metni kopyala** düğmesiyle panoya alınabilir veya .txt olarak indirilebilir.
+3. Belgeleri sürükleyip bırakınız veya **Dosya seç** düğmesini kullanınız. Dosya yerine doğrudan metin de işlenebilir: **Metni yapıştır** düğmesiyle açılan alana metni yapıştırıp **Listeye ekle** deyiniz. Düz metin (.txt), Markdown (.md), CSV ve Excel (.xlsx) dosyaları da kabul edilir; metin/Markdown/CSV için karttaki **Temiz metni kopyala** düğmesiyle panoya alınabilir.
 4. Belge eklenince tarama kendiliğinden başlar (ayarları değiştirdiğinizde de yenilenir). Her belge için iki görünüm sunulur:
    - **Belge görünümü:** Belge metni, temizlenecek ifadeler numaralandırılmış ve kırmızı ile işaretlenmiş hâlde gösterilir. **Özgün metin / Temizlenmiş hâli** anahtarıyla belgenin temizleme sonrasındaki görünümü önceden incelenebilir. Yan paneldeki **Değişiklikler** listesi her değişikliğin numarasını, paragraf veya sayfa konumunu ve yerine konacak ifadeyi gösterir; listedeki bir öğeye tıklandığında belgede ilgili yere gidilir.
    - **Bulgu listesi:** Bulgular kategori bazında, bağlamlarıyla birlikte listelenir.
 5. Yanlış tespit edilen bir ifadeye belge görünümünde tıklayarak işaretini kaldırabilir, gözden kaçan bir ifadeyi fareyle seçip **“… ifadesini temizle”** düğmesiyle tüm belgelere ekleyebilirsiniz. Özet çubuğundaki kategori düğmeleri bir kategoriyi tüm belgelerde topluca açar veya kapatır; arama kutusu bulgular arasında filtreleme sağlar.
-6. Gerekirse **Ayarlar** bölümünü açıp **İndirme biçimi** olarak “Özgün biçimde” ya da “Tümünü Word (.docx) olarak” seçeneğini belirleyiniz. İkinci seçenekte PDF ve UDF belgeleri de temizlenmiş metinleriyle düzenlenebilir Word dosyasına dönüştürülür; PDF'te elle karartılan alanlar da Word çıktısına yansıtılır. Dönüştürmede sayfa düzeni ve görseller aktarılmaz.
+6. Gerekirse **Ayarlar** bölümünü açıp **İndirme biçimi** olarak “Özgün biçimde” ya da “Tümünü Word (.docx) olarak” seçeneğini belirleyiniz. İkinci seçenekte PDF, UDF, Markdown, CSV ve Excel belgeleri de temizlenmiş metinleriyle düzenlenebilir Word dosyasına dönüştürülür; PDF'te elle karartılan alanlar da Word çıktısına yansıtılır. Dönüştürmede sayfa düzeni ve görseller aktarılmaz.
 7. **Temizle ve indir** düğmesiyle temizlenmiş belgeleri indiriniz. Birden çok dosya üretildiğinde çıktılar tek bir ZIP arşivi olarak verilir.
 
 Özel ve hariç listeler **Listeleri kaydet** düğmesiyle bilgisayarınıza `.json` dosyası olarak kaydedilebilir ve sonraki kullanımlarda **Listeleri yükle** ile geri alınabilir. Araç, tercihleri tarayıcıda saklamaz.
@@ -79,6 +79,15 @@ Tutarlı etiketleme ile temizlenen metni yapay zekaya verdikten sonra gelen ceva
 - Çıktıda metin seçimi ve arama yapılamaz; çözünürlük 150, 200 veya 300 dpi olarak seçilebilir.
 - **Sayfa önizlemesi ve elle karartma** ekranında, otomatik olarak tespit edilemeyen alanlar (imza, kaşe, el yazısı, taranmış sayfalar) fareyle işaretlenerek karartılabilir.
 
+**Markdown (.md) ve düz metin (.txt)**
+- Dosya içeriği olduğu gibi taranır; Markdown işaretleri korunur, yalnızca tespit edilen ifadeler değiştirilir.
+
+**CSV**
+- Virgül veya noktalı virgül ayırıcısı otomatik seçilir; tırnaklı alanlar ve alan içi satır sonları desteklenir. Hücre yapısı korunarak temizlenmiş CSV indirilir.
+
+**Excel (.xlsx)**
+- Tüm çalışma sayfalarındaki metin ve sayı hücreleri taranır. Temizlenen hücreler satır içi metne yazılır; paylaşılan dizgede kalan kullanılmayan metinler boşaltılır ki özgün kişisel veri dosyada kalmasın. Üst veri (yazar) temizlenir.
+
 ## Gizlilik ve güvenlik mimarisi
 
 - **Ağ erişimi teknik olarak kapalıdır.** Sayfa, `connect-src 'none'` dahil olmak üzere her türlü dış kaynak yüklemesini ve ağ bağlantısını engelleyen bir İçerik Güvenliği Politikası (CSP) ile yüklenir. Bu politika tarayıcı tarafından uygulanır; uygulama kodu istese dahi veri gönderemez.
@@ -102,15 +111,12 @@ Bu bölüm genel bilgilendirme amacı taşımakta olup somut olaylara ilişkin h
 
 ## Bilinen sınırlar
 
-- Görseller (taranmış kimlik, imza, kaşe) içindeki veriler otomatik olarak tespit edilmez; PDF'lerde elle karartma kullanılabilir, Word ve UDF belgelerinde ise görseller elle kontrol edilmelidir.
+- Görseller (taranmış kimlik, imza, kaşe) içindeki veriler otomatik olarak tespit edilmez; PDF'lerde elle karartma kullanılabilir, Word, UDF ve Excel belgelerinde ise görseller elle kontrol edilmelidir.
 - Taranmış (metin katmanı bulunmayan) PDF'lerde otomatik tespit yapılamaz; optik karakter tanıma (OCR) kapsam dışındadır.
-- Parola korumalı PDF'ler ve eski Word biçimi (.doc) desteklenmemektedir.
+- Parola korumalı PDF'ler, eski Word (.doc) ve eski Excel (.xls) biçimleri desteklenmemektedir.
 - E-imzalı UDF ve Word belgelerinde, temizleme sonrasında imza geçerliliğini yitirir.
+- Excel'de grafik önbellekleri, yorumlar ve makro (.xlsm) içerikleri kapsam dışıdır; çıktıda paylaşılan dizgede seçilmeyen metinler korunur, temizlenen hücreler satır içi metne alınır.
 - Kişi adı tespiti sözlük ve bağlam kalıplarına dayanır; yanlış pozitif ve yanlış negatif sonuçlar oluşabilir.
-
-## İmza
-
-Sayfadaki IsThisLegal imzası derleme sırasında `assets/imza.json` dosyasından üretilir ve [@isthis_legal](https://x.com/isthis_legal) hesabına bağlantı verir. Bağlantı yalnızca kullanıcı tıkladığında yeni sekmede açılır; araç kendiliğinden herhangi bir ağ isteğinde bulunmaz. `assets/logo.png` (veya `.jpg`, `.webp`) dosyası eklenirse hesap logosu olarak sayfaya gömülür; aksi hâlde yerleşik terazi simgesi kullanılır.
 
 ## Geliştirme
 
@@ -135,10 +141,13 @@ python3 test/e2e.py          # Chrome'da örnekleri işler; ağ isteği ve konso
 src/
   adlar.js           Türkçe ad sözlüğü
   core.js            Tespit motoru, doğrulama algoritmaları, etiketleme
-  metin-haritasi.js  Parçalı XML metnini tek metin olarak tarama ve geri yazma
+  metin-haritasi.js  Parçalı XML/hücre metnini tek metin olarak tarama ve geri yazma
   docx.js            Word işleyici
   udf.js             UDF işleyici
   pdf.js             PDF işleyici ve görüntü tabanlı PDF yazıcısı
+  metin.js           Düz metin ve Markdown işleyici
+  csv.js             CSV işleyici
+  xlsx.js            Excel (.xlsx) işleyici
   ui.js              Arayüz
   sablon.html        Sayfa şablonu ve güvenlik politikası
 build.js             Tek dosya derleme betiği
