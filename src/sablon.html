@@ -274,7 +274,7 @@ footer strong { color: var(--beyaz); }
       </svg>
       <div>
         <h1>Süz<span>geç</span></h1>
-        <p>PDF, Word, UDF ve düz metin için çevrimdışı kişisel veri temizleme</p>
+        <p>Belgedeki kişisel verileri gizler, internetsiz çalışır.</p>
       </div>
     </div>
     <div class="ust-sag">
@@ -288,17 +288,16 @@ footer strong { color: var(--beyaz); }
 <main>
   <div class="kap">
     <ol class="adimlar" aria-label="İşlem adımları">
-      <li class="adim aktif" id="adim-1"><i>1</i><span>Belgeleri yükleyin</span></li>
-      <li class="adim" id="adim-2"><i>2</i><span>İşaretlenenleri kontrol edin</span></li>
-      <li class="adim" id="adim-3"><i>3</i><span>Temizleyin ve indirin</span></li>
+      <li class="adim aktif" id="adim-1"><i>1</i><span>Yükle</span></li>
+      <li class="adim" id="adim-2"><i>2</i><span>Kontrol et</span></li>
+      <li class="adim" id="adim-3"><i>3</i><span>İndir</span></li>
     </ol>
     <div class="izgara">
 
       <section aria-label="Belgeler">
         <div class="birak" id="birak">
-          <strong>Belgeleri buraya bırakınız</strong>
+          <strong>Belgeyi buraya bırakın</strong>
           <div class="tur-rozetleri"><span class="rozet rozet-pdf">PDF</span><span class="rozet rozet-docx">DOCX</span><span class="rozet rozet-udf">UDF</span><span class="rozet rozet-txt">METİN</span></div>
-          <p>Birden çok dosya seçilebilir · Belgeler bu bilgisayardan dışarı çıkmaz</p>
           <div class="birak-dugmeler">
             <label class="dosya-dugme"><input type="file" id="dosya-sec" multiple accept=".pdf,.docx,.udf,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"><span class="dugme-koyu">Dosya seç</span></label>
             <span class="veya">ya da</span>
@@ -318,36 +317,36 @@ footer strong { color: var(--beyaz); }
         </div>
         <p class="durum" id="durum" role="status" aria-live="polite"></p>
         <details class="ayarlar" id="ayarlar">
-          <summary>Ayarlar<small>Neyin temizleneceği, karartma ya da etiketleme, özel liste, indirme biçimi</small></summary>
+          <summary>Ayarlar</summary>
           <div class="ayar-izgara">
         <fieldset>
           <legend>Kapsam</legend>
-          <label class="secim"><input type="checkbox" id="k-yapisal" checked><span>Yapısal veriler<small>T.C. kimlik no, VKN, IBAN, telefon, e-posta, plaka, doğum tarihi</small></span></label>
-          <label class="secim"><input type="checkbox" id="k-kisi" checked><span>Kişi adları<small>Ad sözlüğü ve “davacı”, “tanık”, “vekili Av.” gibi bağlam kalıpları</small></span></label>
-          <label class="secim"><input type="checkbox" id="k-adres" checked><span>Adres ve dosya numaraları<small>Mahalle, cadde, sokak, kapı no; esas, karar, soruşturma no</small></span></label>
+          <label class="secim"><input type="checkbox" id="k-yapisal" checked><span>Yapısal veriler<small>T.C. kimlik no, IBAN, telefon, e-posta, plaka</small></span></label>
+          <label class="secim"><input type="checkbox" id="k-kisi" checked><span>Kişi adları<small>Ad sözlüğü ve bağlam kalıpları</small></span></label>
+          <label class="secim"><input type="checkbox" id="k-adres" checked><span>Adres ve dosya numaraları<small>Adres; esas, karar, soruşturma no</small></span></label>
           <label class="secim"><input type="checkbox" id="k-ozel" checked><span>Özel liste<small>Aşağıda tanımladığınız ifadeler</small></span></label>
-          <label class="secim"><input type="checkbox" id="soyad-yayilimi" checked><span>Soyadı tekrarlarını da işaretle<small>“Yılmaz’ın” gibi yalnız soyadıyla yapılan atıflar</small></span></label>
+          <label class="secim"><input type="checkbox" id="soyad-yayilimi" checked><span>Soyadı tekrarlarını da işaretle<small>Örn. “Yılmaz’ın”</small></span></label>
         </fieldset>
         <fieldset>
           <legend>Temizleme biçimi</legend>
-          <label class="secim"><input type="radio" name="mod" value="karart" checked><span>Karartma<small>█████ ile (PDF’te siyah bant ile) kalıcı gizleme</small></span></label>
-          <label class="secim"><input type="radio" name="mod" value="etiket"><span>Tutarlı etiketleme<small>[KİŞİ-1], [TCKN-1] gibi; aynı kişi tüm belgelerde aynı etiketi alır</small></span></label>
+          <label class="secim"><input type="radio" name="mod" value="karart"><span>Karartma<small>█████ ile kalıcı gizleme</small></span></label>
+          <label class="secim"><input type="radio" name="mod" value="etiket" checked><span>Tutarlı etiketleme<small>[KİŞİ-1] gibi; sonra geri yerleştirilebilir</small></span></label>
         </fieldset>
         <fieldset>
           <legend>Değişiklik takibi</legend>
-          <label class="secim"><input type="checkbox" id="isaretle" checked><span>Değiştirilen yerleri çıktıda işaretle<small>Word’de kırmızı zeminle, UDF’de kırmızı yazıyla gösterilir; belgeyi açtığınızda neyin değiştiği görülür</small></span></label>
+          <label class="secim"><input type="checkbox" id="isaretle" checked><span>Değiştirilen yerleri çıktıda işaretle<small>Belgeyi açınca neyin değiştiği görülür</small></span></label>
           
-          <label class="secim" id="esleme-sat" hidden><input type="checkbox" id="esleme"><span>Eşleme tablosunu da indir<small>Etiket–özgün ifade eşleşmesi; <strong>kişisel veri içerir</strong>, belgelerle paylaşmayınız</small></span></label>
+          <label class="secim" id="esleme-sat" hidden><input type="checkbox" id="esleme" checked><span>Eşleme tablosunu da indir<small>Geri yerleştirmek için gerekli. <strong>Kişisel veri içerir</strong>, paylaşmayın.</small></span></label>
         </fieldset>
         <fieldset>
           <legend>İndirme biçimi</legend>
-          <label class="secim"><input type="radio" name="bicim" value="ozgun" checked><span>Özgün biçimde<small>PDF → PDF, Word → Word, UDF → UDF, metin → .txt</small></span></label>
-          <label class="secim"><input type="radio" name="bicim" value="docx"><span>Tümünü Word (.docx) olarak<small>PDF ve UDF belgeleri de düzenlenebilir Word dosyasına dönüştürülür</small></span></label>
+          <label class="secim"><input type="radio" name="bicim" value="ozgun" checked><span>Özgün biçimde<small>PDF → PDF, Word → Word, UDF → UDF</small></span></label>
+          <label class="secim"><input type="radio" name="bicim" value="docx"><span>Tümünü Word (.docx) olarak<small>Düzenlenebilir Word dosyası</small></span></label>
         </fieldset>
         <fieldset>
           <legend><label for="ozel-liste">Özel liste</label></legend>
           <textarea id="ozel-liste" placeholder="Her satıra bir ifade&#10;Örn. müvekkil şirket unvanı"></textarea>
-          <p class="ipucu">Belge görünümünde bir metni seçerek de doğrudan ekleyebilirsiniz.</p>
+          <p class="ipucu">Belgede metni seçerek de ekleyebilirsiniz.</p>
         </fieldset>
         <fieldset>
           <legend><label for="haric-liste">Hariç tutulacaklar</label></legend>
@@ -356,7 +355,7 @@ footer strong { color: var(--beyaz); }
             <button class="dugme-metin" id="liste-disa" type="button">Listeleri kaydet</button>
             <label class="dugme-metin liste-ice">Listeleri yükle<input type="file" id="liste-ice" accept=".json,application/json"></label>
           </div>
-          <p class="ipucu">Listeler, sonraki kullanımlar için bilgisayarınıza dosya olarak kaydedilebilir; araç kendisi hiçbir şey saklamaz.</p>
+          <p class="ipucu">Araç hiçbir şey saklamaz; listeleri dosya olarak kaydedebilirsiniz.</p>
         </fieldset>
         <fieldset>
           <legend><label for="pdf-dpi">PDF çıktı çözünürlüğü</label></legend>
@@ -375,7 +374,7 @@ footer strong { color: var(--beyaz); }
           <input type="search" id="ara" placeholder="Bulgularda ara…" aria-label="Bulgularda ara">
         </div>
 
-        <p class="bos" id="bos-durum">Henüz belge eklenmedi.</p>
+        <p class="bos" id="bos-durum" style="display:none"></p>
         <div id="dosya-listesi"></div>
       </section>
     </div>
@@ -383,7 +382,7 @@ footer strong { color: var(--beyaz); }
     <details class="geri" id="geri">
       <summary class="geri-ust">
         <h2 id="geri-baslik">Yapay zekanın cevabını geri yerleştir</h2>
-        <p>Yapay zekanın etiketli cevabını, temizleme sırasında indirdiğiniz eşleme tablosuyla gerçek adlara ve bilgilere geri çevirin. 'ye, 'nin gibi hâl ekleri yeni kelimeye göre düzeltilir.</p>
+        <p>Etiketli cevabı ve eşleme tablosunu yükleyin; gerçek isimler yerine otursun.</p>
       </summary>
       <div class="geri-izgara">
         <div>
@@ -394,7 +393,7 @@ footer strong { color: var(--beyaz); }
           <label class="baslik" for="geri-csv">2. Eşleme tablosu</label>
           <div class="birak kucuk" id="geri-birak">
             <label class="dosya-dugme"><input type="file" id="geri-csv" accept=".csv,text/csv"><span class="dugme-koyu">Tabloyu seç</span></label>
-            <span id="geri-csv-durum">suzgec_esleme_tablosu_GIZLI.csv dosyasını seçin ya da buraya bırakın</span>
+            <span id="geri-csv-durum">Tabloyu seçin ya da buraya bırakın</span>
           </div>
         </div>
       </div>
@@ -416,7 +415,7 @@ footer strong { color: var(--beyaz); }
 <dialog id="onizleme" aria-labelledby="onizleme-baslik">
   <div class="onz-ust">
     <h2 id="onizleme-baslik">Önizleme</h2>
-    <p>Kırmızı alanlar otomatik bulguları, siyah çerçeveli alanlar elle eklenen karartmaları gösterir. Sürükleyerek alan ekleyebilir, elle eklenen alana tıklayarak kaldırabilirsiniz.</p>
+    <p>Kırmızı: otomatik bulgu. Siyah çerçeve: elle eklenen. Sürükleyerek ekleyin, tıklayarak kaldırın.</p>
     <button class="dugme" id="onizleme-kapat" type="button">Kapat</button>
   </div>
   <div id="onizleme-govde"></div>
@@ -425,8 +424,8 @@ footer strong { color: var(--beyaz); }
 <footer>
   <div class="kap">
     <div>
-      <p><strong>Süzgeç</strong> sürüm __SURUM__ · © 2026 IsThisLegal. Tüm ticari kullanım hakları IsThisLegal'e aittir; kaynak kodu açık, bireysel ve ticari olmayan kullanım ücretsizdir (PolyForm Noncommercial 1.0.0). Belgeler yalnızca bu tarayıcı penceresinin belleğinde işlenir; sayfanın güvenlik politikası (CSP) her türlü ağ bağlantısını engeller. Pencere kapatıldığında tüm veriler silinir.</p>
-      <p>Otomatik tespit, kişisel verilerin tamamının yakalanacağını güvence altına almaz; çıktıların paylaşılmadan önce kullanıcı tarafından kontrol edilmesi gerekmektedir. Etiketleme yöntemi ve eşleme tablosunun saklanması hâlinde elde edilen sonuç, anonim hâle getirme değil takma adlandırma niteliğinde olabilir.</p>
+      <p><strong>Süzgeç</strong> sürüm __SURUM__ · © 2026 IsThisLegal · Bireysel ve ticari olmayan kullanım ücretsizdir (PolyForm Noncommercial 1.0.0). Belgeler yalnızca bu pencerede işlenir, ağ bağlantısı kapalıdır.</p>
+      <p>Araç her kişisel veriyi yakalayamayabilir; paylaşmadan önce kontrol edin. Etiketleme, anonimleştirme değil takma adlandırma sayılabilir.</p>
     </div>
     <div class="imza-kutu">
       <div class="ust-satir">Hazırlayan</div>

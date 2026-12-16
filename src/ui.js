@@ -149,7 +149,7 @@
       C.etiketAta(okunan.map(function (d) { return d.bulgular; }));
       durum.tarandi = true; durum.indirildi = false;
       var toplam = okunan.reduce(function (t, d) { return t + seciliSay(d.bulgular); }, 0);
-      bildir(okunan.length + ' belgede ' + toplam + ' ifade temizlenmek üzere işaretlendi. Belge görünümünde her değişikliği inceleyebilir, işaretli bir ifadeye tıklayarak kaldırabilirsiniz.', 'basari');
+      bildir(okunan.length + ' belgede ' + toplam + ' ifade bulundu. Yanlış olanı tıklayıp kaldırabilirsiniz.', 'basari');
     } finally {
       $('#tara').disabled = false;
       ciz();
@@ -168,7 +168,7 @@
     $('#esleme-sat').hidden = mod() !== 'etiket';
     $('#temizle').hidden = durum.dosyalar.length === 0;
     $('#birak').classList.toggle('kompakt', durum.dosyalar.length > 0);
-    $('#birak strong').textContent = durum.dosyalar.length ? 'Başka belge ekleyin' : 'Belgeleri buraya bırakınız';
+    $('#birak strong').textContent = durum.dosyalar.length ? 'Başka belge ekleyin' : 'Belgeyi buraya bırakın';
     ozetCiz();
     adimlariCiz();
   }
@@ -601,7 +601,8 @@
         }
         ciktilar.push({ ad: ciktiAdi(d.ad, modul.uzanti), veri: veri, mime: modul.mime });
       }
-      if ($('#esleme').checked && m === 'etiket') {
+      var eslemeVar = $('#esleme').checked && m === 'etiket';
+      if (eslemeVar) {
         var satirlar = ['Etiket;Kategori;Özgün ifade;Belge'];
         var gorulen = {};
         hazir.forEach(function (d) {
@@ -629,7 +630,7 @@
         indirBaslat(await zip.generateAsync({ type: 'blob' }), 'suzgec_ciktilar.zip', 'application/zip');
       }
       durum.indirildi = true;
-      bildir(hazir.length + ' belge temizlendi ve ' + (bicim === 'docx' ? 'Word olarak ' : '') + 'indirildi' + (isaretle ? '; değiştirilen yerler çıktıda işaretlidir' : '') + '. Çıktıları paylaşmadan önce açarak kontrol etmeniz önerilir.', 'basari');
+      bildir(hazir.length + ' belge temizlendi ve ' + (bicim === 'docx' ? 'Word olarak ' : '') + 'indirildi' + (eslemeVar ? '. Zip içinde temiz belge ve gizli eşleme tablosu var; tabloyu paylaşmayın' : '') + '. Paylaşmadan önce açıp kontrol edin.', 'basari');
     } catch (e) {
       console.error(e);
       bildir('Temizleme sırasında bir hata oluştu: ' + (e.message || e), 'hata');
@@ -684,7 +685,7 @@
   function geriTemizle() {
     geri.harita = null; geri.sonuc = null;
     $('#geri-metin').value = ''; $('#geri-csv').value = '';
-    var d = $('#geri-csv-durum'); d.className = ''; d.textContent = 'suzgec_esleme_tablosu_GIZLI.csv dosyasını seçin ya da buraya bırakın';
+    var d = $('#geri-csv-durum'); d.className = ''; d.textContent = 'Tabloyu seçin ya da buraya bırakın';
     $('#geri-sonuc').innerHTML = ''; $('#geri-sonuc').hidden = true; $('#geri-aciklama').hidden = true;
     $('#geri-kopyala').disabled = $('#geri-indir').disabled = true; geriDurum('', '');
   }
