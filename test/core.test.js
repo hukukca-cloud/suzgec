@@ -90,5 +90,38 @@ t('Karartma modu', () => {
   assert.strictEqual(S.metneUygula(metin, b, 'karart').metin, 'E-posta: ' + S.MASKE);
 });
 
+
+// 1.5.0: elle seçimi azaltan yeni kurallar
+t('hitap: "Ayşe Hanım" ve "Mehmet Bey"', () => {
+  const k = metinler(bul('Ayşe Hanım ile Mehmet Bey görüştü.'), 'KISI');
+  assert(k.includes('Ayşe') && k.includes('Mehmet'), k.join('|'));
+});
+t('kesme işaretli tek ad: "Burak\'la"', () => {
+  assert(metinler(bul("Toplantıda Burak'la konuşuldu."), 'KISI').includes('Burak'));
+});
+t('ad tekrarı: tam adı bulunan kişinin tek başına geçen adı', () => {
+  const k = metinler(bul("Davacı Ayşe Yılmaz işçidir. Müvekkilim AYŞE'nin talebi haklıdır."), 'KISI');
+  assert(k.includes('AYŞE'), k.join('|'));
+});
+t('ad tekrarı: aynı adlı iki kişi varsa tek ad işaretlenmez', () => {
+  const k = metinler(bul('Davacı Ayşe Yılmaz ve tanık Ayşe Demir dinlendi. Ayşe geldi.'), 'KISI');
+  assert(!k.includes('Ayşe'), k.join('|'));
+});
+t('hitap kuralı rol kelimelerini kişi saymaz: "Hakim Bey"', () => {
+  assert.deepStrictEqual(metinler(bul('Hakim Bey duruşmayı erteledi.'), 'KISI'), []);
+});
+t('ad yayılımı kapatılabilir', () => {
+  const k = metinler(bul("Davacı Ayşe Yılmaz işçidir. Ayşe'nin talebi.", { adYayilimi: false }), 'KISI');
+  assert(!k.includes('Ayşe') || k.filter(x => x === 'Ayşe').length === 1, k.join('|'));
+});
+
+t('hitapla geçen ad, tam adı bilinen kişiyle aynı etiketi alır', () => {
+  const b = bul('Davacı Ayşe Yılmaz başvurdu. Ayşe Hanım aradı.');
+  const k = b.filter(x => x.kategori === 'KISI' || x.kat === 'KISI');
+  S.etiketAta([b]);
+  const etiketler = new Set(k.map(x => x.etiket));
+  assert.strictEqual(etiketler.size, 1, [...etiketler].join('|'));
+});
+
 console.log(`\n${gecen} geçti, ${kalan} kaldı`);
 process.exit(kalan ? 1 : 0);

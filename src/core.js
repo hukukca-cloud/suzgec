@@ -362,6 +362,21 @@
       adaylar.push({ s: K[ilk].s, e: K[son].e, kaynak: 'baglam' });
     });
 
+    // D) Hitap ve kesme işareti: "Ayşe Hanım", "Mehmet Bey", "Burak'la", "Ali'ye"
+    var HITAP = { 'hanım': 1, 'hanim': 1, 'bey': 1, 'hanımefendi': 1, 'beyefendi': 1 };
+    for (var h = 0; h < K.length; h++) {
+      var kh = K[h];
+      if (!buyukMu(kh.w[0]) || kh.w.length < 3 || durdurMu(kh.lw) || HITAP[kh.lw]) continue;
+      var sonraki = K[h + 1];
+      if (sonraki && sadeBoslukMu(text, kh.e, sonraki.s) && HITAP[sonraki.lw]) {
+        adaylar.push({ s: kh.s, e: kh.e, kaynak: 'hitap' });
+        continue;
+      }
+      if (ADLAR[kh.lw] && !BELIRSIZ[kh.lw] && /['’]\p{L}/u.test(text.slice(kh.e, kh.e + 2))) {
+        adaylar.push({ s: kh.s, e: kh.e, kaynak: 'kesme' });
+      }
+    }
+
     // Çakışan adayları birleştir
     adaylar.sort(function (a, b) { return a.s - b.s || b.e - a.e; });
     var birlesik = [];
@@ -379,11 +394,18 @@
     });
 
     // C) Yayılım: tespit edilen tam adın ve soyadının diğer geçişleri
-    var tamlar = Object.create(null), soyadlar = Object.create(null);
+    var tamlar = Object.create(null), soyadlar = Object.create(null), ilkAdlar = Object.create(null);
     kisiler.forEach(function (b) {
       var norm = trKucuk(bosluksuz(b.text));
       tamlar[norm] = b.anahtar;
       var parca = norm.split(' ');
+      if (parca.length >= 2) {
+        var ia = parca[0];
+        if (ia.length >= 3 && ADLAR[ia] && !BELIRSIZ[ia] && !DURDUR[ia]) {
+          if (ilkAdlar[ia] && ilkAdlar[ia] !== b.anahtar) ilkAdlar[ia] = null; // aynı adlı birden çok kişi: belirsiz
+          else if (ilkAdlar[ia] !== null) ilkAdlar[ia] = b.anahtar;
+        }
+      }
       if (parca.length >= 2) {
         var sa = parca[parca.length - 1];
         if (sa.length >= 3 && !DURDUR[sa]) {
@@ -391,6 +413,11 @@
           else if (soyadlar[sa] !== null) soyadlar[sa] = b.anahtar;
         }
       }
+    });
+    // Tek kelimelik eşleşme ("Ayşe Hanım", "Ayşe'nin") tam adı bilinen kişiye aitse aynı etiketi alır
+    kisiler.forEach(function (b) {
+      var norm = trKucuk(bosluksuz(b.text));
+      if (norm.indexOf(' ') < 0 && ilkAdlar[norm]) { b.anahtar = ilkAdlar[norm]; tamlar[norm] = ilkAdlar[norm]; }
     });
     (ayarlar.ekKisiler || []).forEach(function (k) {
       if (!tamlar[k.norm]) tamlar[k.norm] = k.anahtar;
@@ -414,9 +441,20 @@
         });
       });
     }
+    if (ayarlar.adYayilimi !== false) {
+      Object.keys(ilkAdlar).forEach(function (ia) {
+        if (!ilkAdlar[ia]) return;
+        var re = new RegExp('(?<![\\p{L}])' + escRe(ia) + '(?![\\p{L}])', 'gu');
+        tara(re, low, function (m) {
+          if (!buyukMu(text[m.index])) return;
+          out.push(bulgu('KISI', m.index, m.index + m[0].length, text, { anahtar: ilkAdlar[ia], not: 'Ad tekrarı' }));
+        });
+      });
+    }
   }
 
   /* ---------- Özel liste ---------- */
+
 
   function listeTemizle(liste) {
     return (liste || []).map(function (x) { return bosluksuz(String(x)); }).filter(function (x) { return x.length >= 2; });

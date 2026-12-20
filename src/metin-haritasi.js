@@ -78,4 +78,5 @@
 
   root.Suzgec = root.Suzgec || {};
   root.Suzgec.MetinHaritasi = MetinHaritasi;
-})(typeof self !== 'undefined' ? self : this);
+  if (typeof module !== 'undefined' && module.exports) module.exports = MetinHaritasi;
+})(typeof self !== 'undefined' ? self : typeof global !== 'undefined' ? global : this);

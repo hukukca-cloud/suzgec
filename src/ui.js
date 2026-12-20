@@ -4,7 +4,13 @@
 (function () {
   'use strict';
   var S = window.Suzgec, C = S.core;
-  var MODULLER = { pdf: S.pdf, docx: S.docx, udf: S.udf, txt: S.metin };
+  var MODULLER = {
+    pdf: S.pdf, docx: S.docx, udf: S.udf, txt: S.metin,
+    md: { oku: S.metin.oku, yaz: S.metin.yaz, temizMetinUret: S.metin.temizMetinUret, uzanti: 'md', mime: 'text/markdown;charset=utf-8' },
+    csv: S.csv, xlsx: S.xlsx
+  };
+  var METIN_KOPYA = { txt: 1, md: 1, csv: 1 };
+  var ROZET = { txt: 'METİN', md: 'MD', csv: 'CSV', xlsx: 'EXCEL' };
 
   var durum = {
     dosyalar: [], sayac: 0, tarandi: false, indirildi: false,
@@ -32,7 +38,8 @@
       },
       ozelListe: $('#ozel-liste').value.split(/\n/),
       haricListe: $('#haric-liste').value.split(/\n/),
-      soyadYayilimi: $('#soyad-yayilimi').checked
+      soyadYayilimi: $('#soyad-yayilimi').checked,
+      adYayilimi: $('#soyad-yayilimi').checked
     };
   }
   function mod() { return $('input[name="mod"]:checked').value; }
@@ -80,9 +87,10 @@
   function turBul(ad) {
     var m = /\.([a-z0-9]+)$/i.exec(ad);
     var u = m ? m[1].toLowerCase() : '';
-    if (u === 'pdf' || u === 'docx' || u === 'udf' || u === 'txt') return u;
+    if (MODULLER[u]) return u;
+    if (u === 'xls') throw new Error('Eski Excel (.xls) biçimi desteklenmiyor; dosyayı .xlsx olarak kaydedin.');
     if (u === 'doc') throw new Error('Eski Word (.doc) biçimi desteklenmemektedir; lütfen belgeyi .docx olarak kaydediniz.');
-    throw new Error('Desteklenmeyen dosya türü. PDF, Word (.docx), UDF ve düz metin (.txt) dosyaları kabul edilmektedir; metni doğrudan yapıştırabilirsiniz de.');
+    throw new Error('Desteklenmeyen dosya türü. PDF, Word, UDF, Excel (.xlsx), CSV, Markdown (.md) ve .txt kabul edilir; metni yapıştırabilirsiniz de.');
   }
 
   async function dosyalariEkle(liste) {
@@ -225,7 +233,7 @@
 
   function kartIcerigi(kart, d) {
     var ust = el('div', { class: 'kart-ust' });
-    ust.appendChild(el('span', { class: 'rozet rozet-' + (d.tur || 'hata') }, esc(d.tur === 'txt' ? 'METİN' : (d.tur || '?').toUpperCase())));
+    ust.appendChild(el('span', { class: 'rozet rozet-' + (d.tur || 'hata') }, esc(ROZET[d.tur] || (d.tur || '?').toUpperCase())));
     ust.appendChild(el('div', { class: 'kart-ad' }, '<strong>' + esc(d.ad) + '</strong><span>' + boyutYaz(d.boyut) +
       (d.belge && d.tur === 'pdf' ? ' · ' + d.belge.sayfalar.length + ' sayfa' : '') +
       (durum.tarandi && !d.hata ? ' · ' + seciliSay(d.bulgular) + '/' + d.bulgular.length + ' ifade temizlenecek' : '') + '</span>'));
@@ -234,7 +242,7 @@
       onz.onclick = function () { pdfOnizleme(d); };
       ust.appendChild(onz);
     }
-    if (durum.tarandi && !d.hata && d.belge && d.tur === 'txt') {
+    if (durum.tarandi && !d.hata && d.belge && METIN_KOPYA[d.tur]) {
       var kop = el('button', { class: 'dugme-ikincil', type: 'button' }, 'Temiz metni kopyala');
       kop.onclick = function () {
         var t = S.metin.temizMetinUret(d.belge.metin, d.bulgular, mod());
@@ -678,7 +686,7 @@
     kutu.hidden = false; $('#geri-aciklama').hidden = false;
     $('#geri-kopyala').disabled = $('#geri-indir').disabled = false;
     var bi = $('#geri-belge-indir');
-    if (geri.belge && geri.belge.tur !== 'txt') { bi.hidden = false; bi.textContent = geri.belge.tur === 'udf' ? 'UDF olarak indir' : 'Word olarak indir'; }
+    if (geri.belge && (geri.belge.tur === 'docx' || geri.belge.tur === 'udf')) { bi.hidden = false; bi.textContent = geri.belge.tur === 'udf' ? 'UDF olarak indir' : 'Word olarak indir'; }
     else bi.hidden = true;
     var s = r.sayac;
     if (!s.yerlesti && !s.bilinmeyen) { geriDurum('Metinde Süzgeç etiketi bulunamadı.', 'uyari'); return; }
@@ -700,7 +708,7 @@
     if (!dosya) return;
     try {
       var tur = turBul(dosya.name);
-      if (tur === 'pdf') { geriDurum('PDF\'e geri yerleştirme yapılamıyor; Word (.docx) ya da UDF yükleyin.', 'uyari'); return; }
+      if (tur === 'pdf' || tur === 'csv' || tur === 'xlsx') { geriDurum('Bu biçime geri yerleştirme yapılamıyor; Word (.docx), UDF ya da metin yükleyin.', 'uyari'); return; }
       var buf = await dosya.arrayBuffer();
       var b = await MODULLER[tur].oku(buf);
       geri.belge = { tur: tur, buf: buf, ad: dosya.name, metin: b.metin };

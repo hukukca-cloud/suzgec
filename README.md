@@ -1,8 +1,8 @@
 # Süzgeç
 
-**PDF, Word (.docx) ve UYAP Doküman Formatı (.udf) belgeleri için çevrimdışı, açık kaynak kişisel veri temizleme aracı.**
+**PDF, Word (.docx), UYAP Doküman Formatı (.udf), Excel (.xlsx), CSV ve Markdown (.md) belgeleri için çevrimdışı, açık kaynak kişisel veri temizleme aracı.**
 
-Süzgeç; dilekçe, karar, sözleşme ve benzeri belgelerde yer alan kişisel verileri tespit ederek karartır ya da tutarlı etiketlerle değiştirir. Araç tek bir HTML dosyasından ibarettir; kurulum gerektirmez, internet bağlantısı kullanmaz ve belgeleri herhangi bir sunucuya iletmez.
+Süzgeç; dilekçe, karar, sözleşme, tablo ve benzeri belgelerde yer alan kişisel verileri tespit ederek karartır ya da tutarlı etiketlerle değiştirir. Araç tek bir HTML dosyasından ibarettir; kurulum gerektirmez, internet bağlantısı kullanmaz ve belgeleri herhangi bir sunucuya iletmez.
 
 ---
 
@@ -10,7 +10,7 @@ Süzgeç; dilekçe, karar, sözleşme ve benzeri belgelerde yer alan kişisel ve
 
 1. [`dist/suzgec.html`](dist/suzgec.html) dosyasını indiriniz.
 2. Dosyayı güncel bir tarayıcıda (Chrome, Edge, Firefox, Safari) çift tıklayarak açınız. İsterseniz bilgisayarınızın internet bağlantısını kesebilirsiniz; araç aynı şekilde çalışır.
-3. Belgeleri sürükleyip bırakınız veya **Dosya seç** düğmesini kullanınız. Dosya yerine doğrudan metin de işlenebilir: **Metni yapıştır** düğmesiyle açılan alana metni yapıştırıp **Listeye ekle** deyiniz. Düz metin (.txt) dosyaları da kabul edilir; temizlenmiş metin, kartındaki **Temiz metni kopyala** düğmesiyle panoya alınabilir veya .txt olarak indirilebilir.
+3. Belgeleri sürükleyip bırakınız veya **Dosya seç** düğmesini kullanınız. Dosya yerine doğrudan metin de işlenebilir: **Metni yapıştır** düğmesiyle açılan alana metni yapıştırıp **Listeye ekle** deyiniz. Düz metin (.txt), Markdown (.md), CSV ve Excel (.xlsx) dosyaları da kabul edilir; metin, Markdown ve CSV için temizlenmiş metin, kartındaki **Temiz metni kopyala** düğmesiyle panoya alınabilir veya .txt olarak indirilebilir.
 4. Belge eklenince tarama kendiliğinden başlar (ayarları değiştirdiğinizde de yenilenir). Her belge için iki görünüm sunulur:
    - **Belge görünümü:** Belge metni, temizlenecek ifadeler numaralandırılmış ve kırmızı ile işaretlenmiş hâlde gösterilir. **Özgün metin / Temizlenmiş hâli** anahtarıyla belgenin temizleme sonrasındaki görünümü önceden incelenebilir. Yan paneldeki **Değişiklikler** listesi her değişikliğin numarasını, paragraf veya sayfa konumunu ve yerine konacak ifadeyi gösterir; listedeki bir öğeye tıklandığında belgede ilgili yere gidilir.
    - **Bulgu listesi:** Bulgular kategori bazında, bağlamlarıyla birlikte listelenir.
@@ -35,7 +35,7 @@ Süzgeç; dilekçe, karar, sözleşme ve benzeri belgelerde yer alan kişisel ve
 | Doğum tarihi | "Doğum tarihi", "D.T.", "… doğumlu" bağlamındaki tarihler |
 | Adres | Mahalle, cadde, sokak, bulvar, site, apartman, kapı/daire/kat numarası, ilçe/il ve posta kodu dizileri |
 | Dosya numarası | Esas, karar, soruşturma, talimat ve icra dosya numaraları. Yargıtay, Danıştay, BAM gibi emsal künyeleri ayrıca işaretlenir ve **varsayılan olarak seçilmez** |
-| Kişi adı | Türkçe ad sözlüğü ve "davacı", "sanık", "tanık", "vekili Av.", "Adı Soyadı", "baba adı" gibi bağlam kalıpları; tespit edilen adın ve soyadının belgedeki diğer geçişleri |
+| Kişi adı | Türkçe ad sözlüğü ve "davacı", "sanık", "tanık", "vekili Av.", "Adı Soyadı", "baba adı" gibi bağlam kalıpları; tespit edilen adın ve soyadının belgedeki diğer geçişleri; "Ayşe Hanım", "Mehmet Bey" gibi hitaplar ve "Burak'la" gibi kesme işaretli adlar. Tam adı bulunan kişinin tek başına geçen adı aynı etiketi alır (1.5.0) |
 | Özel liste | Kullanıcının tanımladığı ifadeler |
 
 Kurum, şirket ve üniversite adları (ör. "… Ticaret A.Ş.", "… Üniversitesi") kişi adı olarak işaretlenmez. Tüzel kişilere ait bilgiler 6698 sayılı Kanun kapsamında kişisel veri niteliği taşımadığından araç bunları kural olarak dışarıda bırakır; gerekli görülmesi hâlinde **Özel liste** üzerinden eklenebilir.
@@ -75,6 +75,12 @@ Tutarlı etiketleme ile temizlenen metni yapay zekaya verdikten sonra gelen ceva
 **UDF**
 - UDF bir ZIP arşivi olup metin, `content.xml` dosyasındaki tek bir bölümde; biçimlendirme ise bu metne başlangıç ofseti ve uzunlukla atıf yapan öğelerde tutulur. Etiketleme metin uzunluğunu değiştirdiğinden, tüm ofsetler yeniden hesaplanır ve belge yapısı korunur.
 
+**Excel (.xlsx), CSV ve Markdown (1.5.0)**
+- Excel'de tüm çalışma sayfalarındaki metin ve sayı hücreleri taranır. Değişen hücreler satır içi metne çevrilir; paylaşılan dizge tablosunda kullanılmayan kayıtlar boşaltılır, böylece özgün ifade dosyanın içinde kalmaz. Değişmeyen formüller korunur.
+- Yazar, son değiştiren, başlık, konu, şirket ve yönetici bilgileri temizlenir.
+- Hücre yorumları, pivot tablo önbelleği, grafik etiketleri, dış bağlantılar, üst/alt bilgi ve sayfa adları **temizlenmez**; dosyada bunlar varsa kartta uyarı gösterilir. Bu durumda **Tümünü Word olarak** indirme seçeneği önerilir.
+- CSV dosyalarında virgül ve noktalı virgül ayırıcı kendiliğinden tanınır; satır ve sütun yapısı korunur. Markdown dosyaları düz metin gibi işlenir ve `.md` olarak indirilir.
+
 **PDF**
 - Her sayfa görüntüye dönüştürülür ve karartma bu görüntü üzerine uygulanır. Bu yöntem, karartılan metnin bant altında seçilebilir biçimde kalması riskini ortadan kaldırır; özgün metin katmanı, gizli metinler, yorumlar, form alanları, ekler ve üst veriler çıktıya taşınmaz.
 - Çıktıda metin seçimi ve arama yapılamaz; çözünürlük 150, 200 veya 300 dpi olarak seçilebilir.
@@ -105,7 +111,8 @@ Bu bölüm genel bilgilendirme amacı taşımakta olup somut olaylara ilişkin h
 
 - Görseller (taranmış kimlik, imza, kaşe) içindeki veriler otomatik olarak tespit edilmez; PDF'lerde elle karartma kullanılabilir, Word ve UDF belgelerinde ise görseller elle kontrol edilmelidir.
 - Taranmış (metin katmanı bulunmayan) PDF'lerde otomatik tespit yapılamaz; optik karakter tanıma (OCR) kapsam dışındadır.
-- Parola korumalı PDF'ler ve eski Word biçimi (.doc) desteklenmemektedir.
+- Parola korumalı PDF'ler, eski Word (.doc) ve eski Excel (.xls) biçimleri desteklenmemektedir.
+- Excel'de yorum, pivot önbelleği, grafik, dış bağlantı, üst/alt bilgi ve sayfa adları temizlenmez (uyarı gösterilir).
 - E-imzalı UDF ve Word belgelerinde, temizleme sonrasında imza geçerliliğini yitirir.
 - Kişi adı tespiti sözlük ve bağlam kalıplarına dayanır; yanlış pozitif ve yanlış negatif sonuçlar oluşabilir.
 
@@ -138,6 +145,8 @@ src/
   core.js            Tespit motoru, doğrulama algoritmaları, etiketleme
   metin-haritasi.js  Parçalı XML metnini tek metin olarak tarama ve geri yazma
   docx.js            Word işleyici
+  xlsx.js            Excel işleyici
+  csv.js             CSV işleyici
   udf.js             UDF işleyici
   pdf.js             PDF işleyici ve görüntü tabanlı PDF yazıcısı
   ui.js              Arayüz
@@ -147,6 +156,8 @@ test/                Birim ve uçtan uca testler, sentetik örnekler
 ```
 
 ## Katkı
+
+Excel, CSV ve Markdown desteğinin ilk sürümü [@ofgmr](https://github.com/ofgmr) tarafından önerilmiş (PR #1) ve 1.5.0'da imza ve güvenlik eklemeleriyle birleştirilmiştir. Teşekkür ederiz.
 
 Ad sözlüğünün genişletilmesi, yeni bağlam kalıpları, yanlış pozitif örnekleri ve UDF biçimine ilişkin gözlemler için katkılarınızı bekleriz. Hata bildirimlerinde **gerçek kişisel veri içeren belge paylaşılmamalı**, sorun uydurma verilerle yeniden üretilmelidir.
 

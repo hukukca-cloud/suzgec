@@ -1,7 +1,7 @@
 /*
  * Süzgeç — Düz metin işleyici
- * Yapıştırılan metinler ve .txt dosyaları için. Metin olduğu gibi okunur; temizlenmiş hâli
- * UTF-8 (BOM'lu) düz metin olarak yazılır.
+ * Yapıştırılan metinler, .txt ve .md (Markdown) dosyaları için. Metin olduğu gibi okunur;
+ * temizlenmiş hâli UTF-8 (BOM'lu) olarak yazılır. Çıktı uzantısı çağıran tarafça seçilir.
  */
 (function (root) {
   'use strict';

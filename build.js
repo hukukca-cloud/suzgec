@@ -26,6 +26,8 @@ const betikler = [
   ['Süzgeç: PDF işleyici', 'src/pdf.js'],
   ['Süzgeç: Word üretici', 'src/word-uret.js'],
   ['Süzgeç: düz metin işleyici', 'src/metin.js'],
+  ['Süzgeç: CSV işleyici', 'src/csv.js'],
+  ['Süzgeç: Excel işleyici', 'src/xlsx.js'],
   ['Süzgeç: geri yerleştirme', 'src/geri.js'],
   ['Süzgeç: arayüz', 'src/ui.js']
 ];
